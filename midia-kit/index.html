@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiara Paskulin · Mídia kit</title>
+<meta name="claude:search" content="Site de mídia kit de uma criadora de conteúdo e atleta de CrossFit, para marcas que querem fechar parcerias. Mostra sobre ela, os temas do conteúdo, números do Instagram atualizados, trabalhos recentes com marcas e um formulário de contato. Visual editorial em verde-escuro, creme e rosa, com fotos em polaroid, fita adesiva e flores, cheio de animações ao rolar.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Mídia kit da Chiara Paskulin: atleta de CrossFit, criadora de conteúdo e engenheira de software em Porto Alegre. Números do Instagram atualizados e contato para parcerias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1C2A22;--musgo:#2F403B;--creme:#F3EBDF;--papel:#EADFCD;--rosa:#E7A3BC;--rosa-forte:#C9688C;
+  --azul:#C7D5E2;--vinho:#3A1823;--tinta:#1E2620;
+  --serif:"Playfair Display",Georgia,serif;--script:"Pinyon Script",cursive;--caps:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--creme);color:var(--tinta);font:300 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.caps{font-family:var(--caps);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:14px}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;text-transform:none}
+.rosa{color:var(--rosa-forte)}
+section{position:relative}
+
+/* paper grain */
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.escuro.grain::before{mix-blend-mode:screen;opacity:.18}
+
+/* progress + nav */
+#progresso{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--rosa),var(--rosa-forte));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,color .4s;color:var(--creme)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+nav .logo{font-family:var(--script);font-size:34px;text-decoration:none;line-height:1;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:26px}
+nav .links a{text-decoration:none;font-size:15px;font-weight:400;position:relative;padding:4px 0}
+nav .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+nav.solido{background:rgba(243,235,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--verde);box-shadow:0 1px 0 rgba(28,42,34,.08)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--rosa);color:var(--verde);text-decoration:none;font:500 15px var(--sans);border:0;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s;box-shadow:0 8px 24px -10px rgba(201,104,140,.7)}
+.btn:hover{background:#efb6ca;transform:translateY(-2px)}
+.btn.contorno{background:transparent;border:1px solid currentColor;color:inherit;box-shadow:none}
+.btn .seta{transition:transform .25s}.btn:hover .seta{transform:translateX(4px)}
+nav .btn{min-height:42px;padding:0 20px}
+@media(max-width:860px){nav .links{display:none}}
+@media(max-width:520px){nav .btn{display:none}}
+
+/* HERO */
+.hero{background:var(--verde);color:var(--creme);min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero .wrap{flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding-top:96px;padding-bottom:30px}
+.titulo-kit{position:relative;text-align:center}
+.logo-kit{position:relative;padding:clamp(34px,5vw,64px) clamp(20px,4vw,50px) clamp(40px,6vw,80px);margin:0 auto;width:max-content;max-width:100%}
+.titulo-kit svg.elipse{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.logo-kit svg.elipse ellipse{fill:none;stroke:var(--creme);stroke-width:1.4;opacity:.8;stroke-dasharray:2200;stroke-dashoffset:2200;animation:desenha 2.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.midia{font-family:var(--serif);font-weight:400;font-size:clamp(78px,13vw,178px);line-height:.9;letter-spacing:.01em;color:#EDE2D2;display:inline-flex}
+.midia span{display:inline-block;transform:translateY(60%);opacity:0;animation:sobe 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sobe{to{transform:none;opacity:1}}
+.kit{position:absolute;right:-2%;bottom:-4%;font-family:var(--script);font-size:clamp(64px,9vw,130px);color:var(--rosa);line-height:1;clip-path:inset(0 100% 0 0);animation:escreve 1.4s 1.3s cubic-bezier(.6,0,.2,1) forwards;transform:rotate(-8deg)}
+@keyframes escreve{to{clip-path:inset(0 -10% 0 0)}}
+.nome{font-family:var(--caps);font-weight:500;color:var(--rosa);letter-spacing:.32em;font-size:clamp(22px,2.8vw,36px);text-align:center;margin-top:28px;opacity:0;animation:aparece 1.2s 1.9s forwards}
+.divisor{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 16px;width:min(360px,80%);opacity:0;animation:aparece 1s 2.1s forwards}
+.divisor i{flex:1;height:1px;background:var(--rosa);opacity:.7}.divisor b{width:6px;height:6px;border-radius:50%;background:var(--rosa)}
+.papeis{text-align:center;font-family:var(--sans);font-weight:500;letter-spacing:.16em;font-size:clamp(11px,1.15vw,14px);text-transform:uppercase;opacity:0;animation:aparece 1s 2.3s forwards;line-height:2}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;opacity:0;animation:aparece 1s 2.6s forwards}
+.foto-hero{position:relative;align-self:end;justify-self:center;width:min(520px,100%)}
+.foto-hero .blob{position:absolute;inset:18% -6% 0 8%;background:#F3D3DD;border-radius:58% 42% 46% 54%/52% 48% 52% 48%;animation:blob 12s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes blob{50%{border-radius:42% 58% 60% 40%/48% 56% 44% 52%;transform:rotate(4deg) scale(1.03)}100%{border-radius:55% 45% 38% 62%/60% 40% 60% 40%;transform:rotate(-3deg)}}
+.foto-hero img{position:relative;width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));opacity:0;transform:translateY(40px);animation:aparece-foto 1.4s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes aparece-foto{to{opacity:1;transform:none}}
+.bilhete{position:absolute;right:-4%;top:6%;width:30%;aspect-ratio:3/4;background:#F6EFE3;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:rotate(6deg);padding:16% 10%;display:flex;flex-direction:column;gap:14%;animation:balanca 6s ease-in-out infinite}
+.bilhete i{height:1px;background:#e3b4c4}.bilhete::before{content:"";position:absolute;top:-8%;right:18%;width:14%;height:22%;border:2px solid #c9a36a;border-radius:20px;transform:rotate(8deg)}
+@keyframes balanca{50%{transform:rotate(3deg) translateY(-6px)}}
+.flor{position:absolute;pointer-events:none}
+.brilho{position:absolute;color:var(--rosa);animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.25;transform:scale(.6) rotate(45deg)}}
+.faixa{border-top:1px solid rgba(243,235,223,.15);font-family:var(--caps);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.faixa .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-top:16px;padding-bottom:18px;opacity:.85}
+.faixa b{color:var(--rosa);font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:90px}.foto-hero{width:min(400px,88%);order:2}.titulo-kit{order:1}}
+
+/* marquee */
+.marcas{background:var(--rosa);color:var(--verde);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3;box-shadow:0 10px 30px -15px rgba(0,0,0,.4)}
+.trilho{display:flex;gap:46px;width:max-content;animation:rola 32s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,32px);white-space:nowrap}
+.trilho span{display:flex;align-items:center;gap:46px}.trilho span::after{content:"✦";font-style:normal;font-size:.6em}
+@keyframes rola{to{transform:translateX(-50%)}}
+.marcas:hover .trilho{animation-play-state:paused}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-esq{transform:translateX(-50px)}.rv-dir{transform:translateX(50px)}
+.rv-esq.in,.rv-dir.in{transform:none}
+
+/* polaroid & tape */
+.polaroid{background:#FBF8F2;padding:10px 10px 12px;box-shadow:0 18px 40px -18px rgba(30,20,10,.55),0 2px 6px rgba(30,20,10,.12);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;position:relative}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+.polaroid:hover{transform:rotate(0) scale(1.04)!important;z-index:5;box-shadow:0 30px 60px -20px rgba(30,20,10,.6)}
+.fita{position:absolute;width:38%;height:28px;background:rgba(222,200,160,.82);top:-14px;left:31%;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:2}
+.fita.rosa-fita{background:repeating-radial-gradient(circle at 4px 4px,#fff8 0 1.5px,transparent 2px 8px),#E9A6BC;opacity:.95}
+.fita.azul-fita{background:rgba(150,180,200,.8)}
+
+/* SOBRE */
+.sobre{background:var(--papel);padding:clamp(80px,12vw,150px) 0 clamp(70px,10vw,120px)}
+.sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr .8fr;gap:clamp(24px,4vw,56px);align-items:center}
+.foto-corrida{position:relative}
+.foto-corrida .onda{position:absolute;inset:4% 10% -4% -14%;background:#C9D6E0;border-radius:0 46% 40% 0/0 60% 50% 0}
+.foto-corrida img{position:relative;width:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
+.sobre h2{font-size:clamp(56px,8vw,112px);text-transform:uppercase;color:var(--verde);line-height:.88}
+.sobre h2 em{display:block;font-style:normal;padding-left:.9em}
+.texto-lado{border-left:1.5px solid var(--rosa);padding-left:22px;margin-top:30px;font-size:16.5px}
+.se-fala{font-family:var(--script);font-size:1.6em;color:var(--rosa-forte);line-height:1}
+.colagem{display:grid;gap:0;position:relative}
+.colagem .polaroid{width:78%}
+.colagem .polaroid:nth-child(1){transform:rotate(4deg);justify-self:end;aspect-ratio:4/3.3}
+.colagem .polaroid:nth-child(2){transform:rotate(-5deg);margin-top:-12%;aspect-ratio:4/3.3}
+.colagem .polaroid:nth-child(3){transform:rotate(3deg);justify-self:end;margin-top:-10%;aspect-ratio:4/3.5}
+.esportes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.esportes span{border:1px solid rgba(28,42,34,.25);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:400;transition:background .3s,color .3s}
+.esportes span:hover{background:var(--verde);color:var(--creme)}
+@media(max-width:960px){.sobre .wrap{grid-template-columns:1fr 1fr}.colagem{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:14px}.colagem .polaroid{width:100%;margin:0!important;justify-self:stretch!important}}
+@media(max-width:620px){.sobre .wrap{grid-template-columns:1fr}.foto-corrida{width:min(300px,75%);margin:auto}}
+
+/* ALÉM */
+.alem{background:var(--verde);color:var(--creme);padding:clamp(80px,11vw,140px) 0}
+.alem .wrap:not(.bloco){display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
+.alem-fotos{position:relative;aspect-ratio:1/1.05}
+.alem-fotos .amigos{position:absolute;left:-6%;bottom:0;width:86%;z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.alem-fotos .mancha{position:absolute;left:0;top:10%;width:62%;height:62%;background:#E9B5C6;border-radius:52% 48% 40% 60%/50% 46% 54% 50%;opacity:.9}
+.alem-fotos .polaroid{position:absolute;width:38%;aspect-ratio:3/3.6}
+.alem-fotos .p1{right:4%;top:0;transform:rotate(5deg)}
+.alem-fotos .p2{right:22%;top:30%;transform:rotate(-6deg);z-index:1}
+.alem-fotos .p3{right:-2%;top:48%;transform:rotate(4deg);z-index:3}
+.alem h2{font-size:clamp(46px,6.4vw,86px);text-transform:uppercase;color:#EDE2D2}
+.alem .sub{border-left:1.5px solid var(--rosa);padding-left:22px;margin-top:26px;color:#e6dccd}
+.alem .sub b{color:var(--rosa);font-weight:400}
+.pilares{margin-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pilar{background:#F2C7D5;color:var(--verde);padding:26px 18px 24px;text-align:center;border-radius:3px;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .4s;clip-path:polygon(0 3%,8% 0,22% 2%,40% 0,63% 2%,80% 0,100% 2%,99% 30%,100% 62%,98% 100%,70% 98%,48% 100%,24% 98%,0 100%,1% 64%,0 30%)}
+.pilar:hover{transform:translateY(-8px) rotate(-1deg);background:#F6D4DF}
+.pilar svg{width:42px;height:42px;stroke:var(--verde);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 12px}
+.pilar h3{font-family:var(--caps);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;margin-bottom:8px}
+.pilar p{font-size:14px;margin:0;line-height:1.45}
+.missao{margin-top:22px;background:var(--azul);color:var(--verde);padding:26px 30px;text-align:center;position:relative;font-size:clamp(17px,1.7vw,20px)}
+.missao .script{font-size:1.9em;display:block;line-height:1.1;color:var(--verde)}
+@media(max-width:960px){.alem .wrap:not(.bloco){grid-template-columns:1fr}.alem-fotos{max-width:560px;width:100%;margin:auto}.pilares{grid-template-columns:repeat(2,minmax(0,1fr))}.pilar:last-child{grid-column:1/-1}}
+
+/* NÚMEROS */
+.numeros{background:var(--creme);padding:clamp(80px,11vw,140px) 0}
+.num-topo{display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.numeros h2{font-size:clamp(60px,9vw,128px);text-transform:uppercase;color:var(--vinho);line-height:.9}
+.numeros h2 .script{display:block;font-size:.42em;color:var(--rosa-forte);text-transform:none;margin-top:8px}
+.ao-vivo{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:400;box-shadow:0 6px 20px -12px rgba(0,0,0,.3)}
+.ao-vivo i{width:9px;height:9px;border-radius:50%;background:#3BB273;box-shadow:0 0 0 0 rgba(59,178,115,.6);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(59,178,115,0)}100%{box-shadow:0 0 0 0 rgba(59,178,115,0)}}
+.painel{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.cartao-verde{background:var(--verde);color:var(--creme);padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.cartao-verde .caps{color:#EDE2D2}
+.grade-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:28px}
+.n{border-top:1px solid rgba(231,163,188,.35);padding-top:18px}
+.n .v{font-family:var(--serif);font-size:clamp(48px,5.6vw,76px);line-height:1;color:var(--rosa);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.n .r{font-family:var(--sans);font-weight:500;letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;margin-top:10px;color:#e9dfd0}
+.n .r small{display:block;letter-spacing:.04em;text-transform:none;font-weight:300;font-size:13px;opacity:.75;margin-top:4px}
+.estrela{position:absolute;top:22px;right:26px;width:34px;fill:var(--rosa);animation:gira 14s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.lado{display:grid;gap:22px}
+.perfil{background:#fff;padding:22px;box-shadow:0 20px 50px -30px rgba(0,0,0,.4);position:relative;border:10px solid var(--azul)}
+.perfil-topo{display:flex;gap:16px;align-items:center}
+.perfil-topo img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:45% 12%;border:2px solid var(--papel)}
+.perfil-topo b{font-weight:600;font-size:15px}
+.perfil-cont{display:flex;gap:22px;margin-top:6px;font-size:14px}.perfil-cont strong{display:block;font-weight:600;font-size:16px}
+.bio{font-size:14px;line-height:1.5;margin-top:14px;white-space:pre-line}
+.atualizado{font-size:13px;color:#6b6b6b;margin-top:12px}
+.publico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nota{padding:20px 18px;box-shadow:0 14px 30px -22px rgba(0,0,0,.45);transition:transform .45s}
+.nota:nth-child(1){background:#F3D3DD;transform:rotate(-1.5deg)}.nota:nth-child(2){background:var(--papel);transform:rotate(1deg)}.nota:nth-child(3){background:var(--azul);transform:rotate(-.8deg)}
+.nota:hover{transform:rotate(0) translateY(-6px)}
+.nota h3{font-family:var(--caps);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(28,42,34,.25);padding-bottom:8px;margin-bottom:12px}
+.barra{margin:10px 0}
+.barra .l{display:flex;justify-content:space-between;font-size:13px;align-items:baseline}
+.barra .l b{font-family:var(--serif);font-weight:500;font-size:24px}
+.barra .t{height:6px;background:rgba(28,42,34,.1);border-radius:9px;margin-top:4px;overflow:hidden}
+.barra .t i{display:block;height:100%;width:0;background:var(--verde);border-radius:9px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .barra .t i{width:var(--p)}
+.cidades{list-style:none;padding:0;margin:0;font-size:14.5px;line-height:2}
+.cidades li::before{content:"⌖ ";opacity:.6}
+.citacao{margin-top:22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.citacao blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--vinho);max-width:640px;line-height:1.3}
+.fonte{font-size:13px;color:#6b6b6b;margin-top:16px}
+@media(max-width:960px){.painel{grid-template-columns:1fr}}
+@media(max-width:560px){.grade-num{grid-template-columns:1fr}.publico{grid-template-columns:1fr}}
+
+/* TRABALHOS */
+.trabalhos{background:var(--papel);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
+.trabalhos h2{font-size:clamp(52px,9vw,128px);text-transform:uppercase;color:var(--vinho);line-height:.9;position:relative;display:inline-block}
+.trabalhos h2 .script{position:absolute;right:0;bottom:-38%;font-size:.62em;color:var(--rosa-forte);text-transform:none;transform:rotate(-4deg)}
+.dica{margin-top:54px;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--verde);border-radius:16px;padding:8px 8px 14px;color:var(--creme);text-decoration:none;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 20px 40px -26px rgba(0,0,0,.6);transform-style:preserve-3d}
+.card .moldura{border:4px solid #F2C7D5;border-radius:12px;overflow:hidden;aspect-ratio:9/13;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card .play{position:absolute;inset:auto auto 12px 12px;width:42px;height:42px;border-radius:50%;background:rgba(243,235,223,.9);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:.4s}
+.card:hover .play{transform:none;opacity:1}
+.card .play::before{content:"";border-left:12px solid var(--verde);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.card p{font-family:Cardo,var(--serif);font-size:14.5px;line-height:1.35;margin:12px 8px 10px;font-weight:400;flex:1}
+.card .arroba{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(243,235,223,.25);margin:0 8px;padding-top:10px;font-family:var(--caps);letter-spacing:.14em;font-size:12.5px;text-transform:uppercase}
+.card .arroba i{width:26px;height:26px;border-radius:50%;background:var(--rosa);color:var(--verde);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .3s}
+.card:hover .arroba i{transform:translateX(3px)}
+@media(max-width:1000px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px;margin-left:-4px}.card{flex:0 0 min(62vw,240px);scroll-snap-align:start}}
+
+/* POSICIONAMENTO */
+.posicao{background:var(--azul);padding:clamp(80px,11vw,140px) 0 0;overflow:hidden}
+.posicao .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,4vw,60px);align-items:end}
+.posicao h2{font-size:clamp(32px,6.6vw,92px);text-transform:uppercase;color:var(--verde)}
+.posicao h2 em{font-style:italic;display:block}
+.aspas{margin:44px 0 30px;font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);line-height:1.12;color:var(--verde);position:relative;padding:30px 36px;max-width:560px}
+.aspas svg{position:absolute;inset:-6% -4%;width:108%;height:112%;overflow:visible}
+.aspas svg ellipse{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:1800;stroke-dashoffset:1800;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1)}
+.aspas.in svg ellipse{stroke-dashoffset:0}
+.aspas em{color:var(--rosa-forte)}
+.pontos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px;margin-bottom:clamp(60px,8vw,100px)}
+.ponto{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:15.5px;border-top:1px dashed rgba(201,104,140,.5);padding-top:16px}
+.ponto svg{width:26px;fill:none;stroke:var(--rosa-forte);stroke-width:1.4}
+.ponto p{margin:0}
+.foto-azul{position:relative;align-self:end;max-width:440px;justify-self:end;width:100%}
+.foto-azul .blob{position:absolute;inset:22% -20% 0 0;background:#F3D3DD;border-radius:60% 40% 0 0/50% 50% 0 0}
+.foto-azul img{position:relative;width:100%}
+.lema{background:var(--verde);color:var(--creme);padding:34px 0}
+.lema .wrap{display:flex;justify-content:center;gap:clamp(20px,6vw,80px);flex-wrap:wrap;font-family:var(--script);font-size:clamp(30px,3.6vw,46px);line-height:1.1;text-align:center}
+@media(max-width:900px){.posicao .wrap{grid-template-columns:1fr}.foto-azul{width:min(420px,80%);margin:auto}.pontos{grid-template-columns:1fr}}
+
+/* CONTATO */
+.contato{background:var(--verde);color:var(--creme);padding:clamp(80px,11vw,140px) 0}
+.contato .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.contato-fotos{position:relative;aspect-ratio:1/1.15}
+.contato-fotos .rio{position:absolute;left:18%;bottom:0;width:66%;z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.contato-fotos .ceu{position:absolute;left:10%;top:6%;width:80%;height:88%;border-radius:200px 200px 16px 16px;background:linear-gradient(#a9c3dd,#dfe8ef 70%);overflow:hidden}
+.contato-fotos .polaroid{position:absolute;width:40%;aspect-ratio:3/3.7}
+.contato-fotos .p1{left:-2%;top:6%;transform:rotate(-7deg);z-index:3}
+.contato-fotos .p2{right:-2%;bottom:6%;transform:rotate(6deg);z-index:3}
+.contato h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);letter-spacing:.02em;color:#EDE2D2;line-height:1.08}
+.contato h2 span{color:var(--rosa)}
+.contato .intro{margin:22px 0 30px;max-width:560px;font-family:Cardo,var(--serif);font-size:19px;line-height:1.5;color:#e6dccd}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-family:var(--caps);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#e6dccd}
+label.cheio{grid-column:1/-1}
+input,select,textarea{font:400 16px var(--sans);color:var(--verde);background:#F6EFE3;border:1px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;outline:none;transition:border .25s,box-shadow .25s;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa);box-shadow:0 0 0 4px rgba(231,163,188,.35)}
+.formatos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.formatos input{position:absolute;opacity:0;width:1px;height:1px}
+.formatos label{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid rgba(243,235,223,.35);border-radius:999px;cursor:pointer;font-family:var(--sans);font-weight:400;letter-spacing:0;text-transform:none;font-size:15px;color:var(--creme);transition:.25s}
+.formatos input:checked+label{background:var(--rosa);color:var(--verde);border-color:var(--rosa)}
+.formatos input:focus-visible+label{box-shadow:0 0 0 3px rgba(231,163,188,.5)}
+.enviar{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.resposta{grid-column:1/-1;background:rgba(231,163,188,.14);border:1px solid rgba(231,163,188,.4);border-radius:12px;padding:16px 18px;font-size:15px;display:none}
+.resposta.on{display:block}
+.canais{display:grid;gap:12px;margin-top:38px;border-top:1px solid rgba(243,235,223,.15);padding-top:28px}
+.canal{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:18px;font-weight:400;width:max-content;max-width:100%}
+.canal i{width:40px;height:40px;border-radius:50%;background:#EDE2D2;display:grid;place-items:center;flex:none;transition:transform .3s,background .3s}
+.canal svg{width:20px;height:20px;fill:none;stroke:var(--verde);stroke-width:1.7}
+.canal:hover i{transform:rotate(-10deg) scale(1.08);background:var(--rosa)}
+.canal span{overflow-wrap:anywhere}
+@media(max-width:900px){.contato .wrap{grid-template-columns:1fr}.contato-fotos{max-width:460px;width:100%;margin:auto}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+footer{background:#121b16;color:#cfc4b4;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer .script{font-size:28px;color:var(--rosa)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}.kit{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div id="progresso"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="/midia-kit" data-sec="topo">Chiara Paskulin</a>
+    <div class="links">
+      <a href="/midia-kit/sobre" data-sec="sobre">Sobre</a><a href="/midia-kit/conteudo" data-sec="conteudo">Conteúdo</a><a href="/midia-kit/numeros" data-sec="numeros">Números</a><a href="/midia-kit/trabalhos" data-sec="trabalhos">Trabalhos</a>
+    </div>
+    <a class="btn" href="/midia-kit/contato" data-sec="contato">Vamos conversar <span class="seta">→</span></a>
+  </div>
+</nav>
+
+<header class="hero grain escuro" id="topo">
+  <svg class="flor" style="left:-30px;top:60px;width:clamp(120px,16vw,220px);opacity:.95" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(70 70)"><g fill="#F6F0E6">
+    <ellipse rx="11" ry="40" transform="rotate(0) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(30) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(60) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(90) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(120) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(150) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(180) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(210) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(240) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(270) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(300) translate(0 -38)"/><ellipse rx="11" ry="40" transform="rotate(330) translate(0 -38)"/></g>
+    <circle r="20" fill="#E3A73A"/><circle r="20" fill="url(#miolo)"/></g>
+    <defs><radialGradient id="miolo"><stop offset=".3" stop-color="#F2C14E"/><stop offset="1" stop-color="#B9791E"/></radialGradient></defs>
+    <g fill="#E7A3BC"><circle cx="150" cy="40" r="7"/><circle cx="165" cy="55" r="5"/><circle cx="140" cy="60" r="5"/><circle cx="175" cy="30" r="4"/></g>
+    <path d="M130 70 Q150 50 185 40" stroke="#6E7F5A" stroke-width="2" fill="none"/></svg>
+  <span class="brilho" style="left:22%;top:18%;font-size:22px">✦</span>
+  <span class="brilho" style="left:44%;top:70%;font-size:14px;animation-delay:1s">✦</span>
+  <span class="brilho" style="left:8%;top:62%;font-size:18px;animation-delay:2s">✦</span>
+
+  <div class="wrap">
+    <div class="titulo-kit">
+      <div class="logo-kit">
+        <svg class="elipse" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="150" rx="296" ry="128" transform="rotate(-4 300 150)"/></svg>
+        <h1 class="midia" aria-label="Mídia kit"><span style="animation-delay:.5s">M</span><span style="animation-delay:.6s">Í</span><span style="animation-delay:.7s">D</span><span style="animation-delay:.8s">I</span><span style="animation-delay:.9s">A</span></h1>
+        <div class="kit" aria-hidden="true">kit</div>
+      </div>
+      <div class="nome">CHIARA PASKULIN</div>
+      <div class="divisor"><i></i><b></b><i></i></div>
+      <div class="papeis">Atleta · Criadora de conteúdo<br>Empreendedora · Engenheira de software</div>
+      <div class="hero-cta">
+        <a class="btn" href="/midia-kit/contato" data-sec="contato">Quero fechar uma parceria <span class="seta">→</span></a>
+        <a class="btn contorno" href="/midia-kit/numeros" data-sec="numeros">Ver os números</a>
+      </div>
+    </div>
+    <div class="foto-hero">
+      <div class="blob"></div>
+      <div class="bilhete" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <img src="/img/capa.webp" alt="Chiara tirando uma selfie no espelho com o celular" width="757" height="883">
+    </div>
+  </div>
+  <div class="faixa"><div class="wrap">
+    <span><b data-stat="seguidores-curto">29,6 mil</b> seguidores</span>
+    <span>Porto Alegre · RS</span>
+    <span>CrossFit · Saúde · Rotina</span>
+    <span>Engenheira de software</span>
+  </div></div>
+</header>
+
+<div class="marcas" aria-label="Marcas com quem já trabalhei">
+  <div class="trilho" id="trilho"></div>
+</div>
+
+<section class="sobre grain" id="sobre">
+  <div class="wrap">
+    <div class="foto-corrida rv rv-esq">
+      <div class="onda"></div>
+      <img src="/img/corrida.webp" alt="Chiara correndo de top branco e shorts azul" loading="lazy" width="900" height="1124">
+    </div>
+    <div class="rv">
+      <h2>Sobre<em>mim</em></h2>
+      <div class="texto-lado">
+        <p>Eu me chamo Chiara <span class="se-fala">(se fala Kiara!)</span>, tenho 26 anos e sou atleta de CrossFit na cidade de Porto Alegre/RS.</p>
+        <p>Minha trajetória no esporte começou em janeiro de 2020 e, em 2023, decidi assumir o compromisso de me desenvolver como atleta, conciliando treinos, competições, trabalho e produção de conteúdo.</p>
+        <p>Além do CrossFit, gosto de praticar Levantamento de Peso Olímpico, corrida, ciclismo e natação. Em 2025 participei do meu primeiro Triathlon, experiência que despertou uma nova paixão.</p>
+        <p>Compartilho diariamente minha rotina de forma autêntica, mostrando treinos, desafios e aprendizados, e construindo uma comunidade de pessoas que buscam evolução, disciplina e qualidade de vida.</p>
+        <div class="esportes"><span>CrossFit</span><span>LPO</span><span>Corrida</span><span>Ciclismo</span><span>Natação</span><span>Triathlon</span></div>
+      </div>
+    </div>
+    <div class="colagem">
+      <div class="polaroid rv" style="--d:.1s"><span class="fita"></span><img src="/img/natacao.webp" alt="Chiara nadando crawl na piscina" loading="lazy"></div>
+      <div class="polaroid rv" style="--d:.25s"><span class="fita rosa-fita"></span><img src="/img/gym.webp" alt="Chiara fazendo exercício na barra em competição" loading="lazy"></div>
+      <div class="polaroid rv" style="--d:.4s"><span class="fita"></span><img src="/img/lpo.webp" alt="Chiara levantando a barra acima da cabeça" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alem grain escuro" id="conteudo">
+  <div class="wrap">
+    <div class="alem-fotos">
+      <div class="mancha rv"></div>
+      <img class="amigos rv rv-esq" src="/img/amigos.webp" alt="Chiara com amigos e os cachorros num campo" loading="lazy">
+      <div class="polaroid p1 rv" style="--d:.15s"><span class="fita rosa-fita"></span><img src="/img/cavalo.webp" alt="Chiara montada a cavalo na praia" loading="lazy"></div>
+      <div class="polaroid p2 rv" style="--d:.3s"><img src="/img/praia.webp" alt="Chiara na praia" loading="lazy"></div>
+      <div class="polaroid p3 rv" style="--d:.45s"><span class="fita azul-fita"></span><img src="/img/vestido.webp" alt="Chiara de vestido vermelho num evento" loading="lazy"></div>
+    </div>
+    <div class="rv">
+      <h2>Muito além<br>do esporte</h2>
+      <div class="sub">
+        <p>Fora das competições, atuo como <b>engenheira de software</b> em uma empresa internacional de tecnologia.</p>
+        <p>Minha rotina é construída entre trabalho, treinos, criação de conteúdo e momentos ao lado das pessoas e dos animais que fazem parte da minha vida. Essa combinação é o que torna minha jornada autêntica e próxima da realidade de quem me acompanha.</p>
+        <p>Acredito que <b>esporte e qualidade de vida</b> caminham juntos. Por isso, produzo conteúdo que vai além da performance, conectando produtividade, bem-estar, viagens, natureza e desenvolvimento pessoal.</p>
+        <p>Meu objetivo é inspirar pessoas a adotarem hábitos saudáveis e <b>sustentáveis</b>, mostrando que é possível conciliar alta performance, realização profissional e qualidade de vida.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap bloco">
+    <p class="caps rv" style="text-align:center;margin-top:clamp(50px,7vw,90px);color:#EDE2D2">O que você encontra no meu conteúdo</p>
+    <div class="pilares" id="pilares" style="margin-top:22px"></div>
+    <div class="missao rv">Minha missão é inspirar pessoas a encontrarem equilíbrio entre <span class="script">saúde, prazeres e qualidade de vida</span></div>
+  </div>
+</section>
+
+<section class="numeros grain" id="numeros">
+  <div class="wrap">
+    <div class="num-topo">
+      <h2 class="rv">Métricas<span class="script">que conectam marcas e pessoas</span></h2>
+      <div class="ao-vivo rv" style="--d:.2s"><i></i><span id="atualizado-txt">Atualizado direto do Instagram</span></div>
+    </div>
+    <div class="painel">
+      <div class="cartao-verde rv">
+        <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9l-6 5 2 8-6-4.4L6 22l2-8-6-5 7.4-.4z"/></svg>
+        <div class="caps">Instagram · @chiarapaskulin</div>
+        <div class="grade-num">
+          <div class="n"><div class="v" data-count="seguidores">0</div><div class="r">Seguidores<small>número ao vivo do perfil</small></div></div>
+          <div class="n"><div class="v" data-count="interacoes_30d">0</div><div class="r">Curtidas e comentários<small>nos posts dos últimos 30 dias</small></div></div>
+          <div class="n"><div class="v" data-fixo="visualizacoes_30d">+22M</div><div class="r">Visualizações<small>últimos 30 dias, painel profissional</small></div></div>
+          <div class="n"><div class="v" data-fixo="contas_alcancadas_30d">+12M</div><div class="r">Contas alcançadas<small>últimos 30 dias, painel profissional</small></div></div>
+          <div class="n"><div class="v" data-count="media_stories">0</div><div class="r">Média de views<small>por story</small></div></div>
+          <div class="n"><div class="v" data-count="publicacoes">0</div><div class="r">Publicações<small>conteúdo desde o início do perfil</small></div></div>
+        </div>
+      </div>
+      <div class="lado">
+        <div class="perfil rv rv-dir">
+          <div class="perfil-topo">
+            <img src="/img/capa.webp" alt="" loading="lazy">
+            <div><b>chiarapaskulin</b>
+              <div class="perfil-cont"><div><strong data-stat="publicacoes">1.244</strong>posts</div><div><strong data-stat="seguidores-curto">29,6 mil</strong>seguidores</div></div>
+            </div>
+          </div>
+          <div class="bio">Atleta
+Concilio uma rotina maluca com a vida de atleta 💙
+Viciada em endorfina 🔥
+CrossFit • Saúde • Rotina
+Software Engineer</div>
+          <div class="atualizado" id="atualizado-perfil"></div>
+        </div>
+        <div class="publico" id="publico">
+          <div class="nota rv" style="--d:.1s"><h3>Público</h3>
+            <div class="barra"><div class="l"><span>Mulheres</span><b>76%</b></div><div class="t"><i style="--p:76%"></i></div></div>
+            <div class="barra"><div class="l"><span>Homens</span><b>24%</b></div><div class="t"><i style="--p:24%"></i></div></div>
+          </div>
+          <div class="nota rv" style="--d:.2s"><h3>Idade</h3>
+            <div class="barra"><div class="l"><span>25 a 34</span><b>47%</b></div><div class="t"><i style="--p:47%"></i></div></div>
+            <div class="barra"><div class="l"><span>18 a 24</span><b>25%</b></div><div class="t"><i style="--p:25%"></i></div></div>
+          </div>
+          <div class="nota rv" style="--d:.3s"><h3>Cidades</h3>
+            <ul class="cidades"><li>Porto Alegre</li><li>São Paulo</li><li>Florianópolis</li><li>Curitiba</li><li>Rio de Janeiro</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="citacao rv">
+      <blockquote>“Uma comunidade construída através de constância, autenticidade e conexão real.”</blockquote>
+    </div>
+    <p class="fonte" id="fonte-num"></p>
+  </div>
+</section>
+
+<section class="trabalhos grain" id="trabalhos">
+  <div class="wrap">
+    <h2 class="rv">Trabalhos<span class="script">recentes</span></h2>
+    <p class="dica rv">Toque nos cards para ver no Instagram ↗</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="posicao grain" id="posicionamento">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Posicionamento<em>em trabalhos</em></h2>
+      <div class="aspas rv">
+        <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="150" rx="292" ry="140" transform="rotate(-3 300 150)"/></svg>
+        “Não apenas divulgo.<br><em>Construo confiança entre marcas e pessoas.”</em>
+      </div>
+      <div class="pontos" id="pontos"></div>
+    </div>
+    <div class="foto-azul rv rv-dir">
+      <div class="blob"></div>
+      <img src="/img/azul.webp" alt="Chiara de top e shorts azuis" loading="lazy" width="900" height="1350">
+    </div>
+  </div>
+  <div class="lema"><div class="wrap"><span class="rv">Confiança gera conexão.</span><span class="rv" style="--d:.2s">Conexão gera resultado.</span></div></div>
+</section>
+
+<section class="contato grain escuro" id="contato">
+  <div class="wrap">
+    <div class="contato-fotos">
+      <div class="ceu rv"></div>
+      <img class="rio rv" style="--d:.15s" src="/img/rio.webp" alt="Chiara de braço erguido em frente à Lagoa, no Rio" loading="lazy">
+      <div class="polaroid p1 rv" style="--d:.3s"><span class="fita"></span><img src="/img/paradinha.webp" alt="Chiara fazendo parada de mão em competição" loading="lazy"></div>
+      <div class="polaroid p2 rv" style="--d:.45s"><span class="fita rosa-fita"></span><img src="/img/lagoa.webp" alt="Chiara correndo na beira da lagoa" loading="lazy"></div>
+    </div>
+    <div>
+      <h2 class="rv">Vamos criar <span>algo incrível</span> juntos?</h2>
+      <p class="intro rv">Cada colaboração é pensada de forma estratégica e personalizada, de acordo com os objetivos da marca e o formato ideal para gerar conexão e resultados.</p>
+      <form id="briefing" class="rv" novalidate>
+        <label>Seu nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+        <label>Marca<input id="f-marca" name="marca" autocomplete="organization" required></label>
+        <label class="cheio">E-mail de trabalho<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <div class="formatos" role="group" aria-label="Formatos de interesse">
+          <input type="checkbox" id="fm-reels" value="Reels"><label for="fm-reels">Reels</label>
+          <input type="checkbox" id="fm-stories" value="Stories"><label for="fm-stories">Stories</label>
+          <input type="checkbox" id="fm-carrossel" value="Carrossel"><label for="fm-carrossel">Carrossel</label>
+          <input type="checkbox" id="fm-tiktok" value="TikTok"><label for="fm-tiktok">TikTok</label>
+          <input type="checkbox" id="fm-embaixadora" value="Embaixadora"><label for="fm-embaixadora">Embaixadora</label>
+          <input type="checkbox" id="fm-evento" value="Evento"><label for="fm-evento">Evento</label>
+        </div>
+        <label class="cheio">Conta pra mim sobre a campanha<textarea id="f-msg" name="mensagem" placeholder="Produto, objetivo, datas e o que não pode faltar"></textarea></label>
+        <div class="enviar">
+          <button class="btn" type="submit">Enviar pelo WhatsApp <span class="seta">→</span></button>
+          <button class="btn contorno" type="button" id="por-email">Prefiro e-mail</button>
+        </div>
+        <div class="resposta" id="resposta" role="status"></div>
+      </form>
+      <div class="canais">
+        <a class="canal" href="https://www.instagram.com/chiarapaskulin/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i><span>@chiarapaskulin</span></a>
+        <a class="canal" href="https://wa.me/5551997823119" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></i><span>+55 51 99782-3119</span></a>
+        <a class="canal" href="mailto:chiarapaskulin@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span>chiarapaskulin@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span class="script">Chiara Paskulin</span><span>Mídia kit · Porto Alegre, RS</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* marcas */
+const marcas=['Under Armour','Unimed Porto Alegre','Velites','Partenza Sports','Plant Power','Possible'];
+const linha=marcas.map(m=>`<span>${esc(m)}</span>`).join('');
+$('#trilho').innerHTML=linha+linha+linha+linha;
+
+/* pilares */
+const ic={
+ peso:'<path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/>',
+ note:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+ lotus:'<path d="M12 18c-3-2-4-5-4-8 2 1 4 3 4 8zM12 18c3-2 4-5 4-8-2 1-4 3-4 8zM12 18c-1-3-1-7 0-11 1 4 1 8 0 11zM12 18c-4 0-7-2-9-5 3 0 6 1 9 5zM12 18c4 0 7-2 9-5-3 0-6 1-9 5z"/>',
+ pata:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-3 2-5 4.5-5S17 14 17 17c0 2-2 2.5-4.5 2S8 19 8 17z"/>',
+ sorriso:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3"/><path d="M9 9.5h.01M15 9.5h.01"/>'
+};
+const pilares=[
+ ['peso','Esportes e performance','CrossFit, treinos e competições'],
+ ['note','Tecnologia e produtividade','Carreira, rotina e organização'],
+ ['lotus','Saúde e equilíbrio','Hábitos, bem-estar, alimentação e rotina'],
+ ['pata','Vida com pets','Momentos com meus animais'],
+ ['sorriso','Humor e autenticidade','Humor leve, assim como eu levo a vida']
+];
+$('#pilares').innerHTML=pilares.map((p,i)=>`<div class="pilar rv" style="--d:${i*.1}s"><svg viewBox="0 0 24 24">${ic[p[0]]}</svg><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+/* trabalhos */
+const trabalhos=[
+ ['trab-velites','Publicidade de equipamentos europeus de CrossFit','@velitessport','https://www.instagram.com/reel/DBws6EdSVKV/'],
+ ['trab-unimed','Publicidade para Unimed Porto Alegre','@unimed.poa','https://www.instagram.com/reel/DJFcogFOc-F'],
+ ['trab-underarmour','Lançamento de tênis da Under Armour Brasil','@underarmourbr','https://www.instagram.com/p/C28SpTVrQ-e/'],
+ ['trab-partenza','Shooting para nova coleção da Partenza Sports','@partenza.sports','https://www.instagram.com/reel/DRPNHykjvbG/'],
+ ['trab-plantpower','Publicidade dos produtos Plant Power e Possible','@plantpowerbrasil','https://www.instagram.com/reel/DY2KqCKxRBq']
+];
+$('#cards').innerHTML=trabalhos.map((t,i)=>`<a class="card rv" style="--d:${i*.1}s" href="${t[3]}" target="_blank" rel="noopener"><div class="moldura"><img src="/img/${t[0]}.webp" alt="${esc(t[1])}" loading="lazy"><span class="play"></span></div><p>${esc(t[1])}</p><div class="arroba"><span>${esc(t[2])}</span><i>›</i></div></a>`).join('');
+
+/* posicionamento */
+const flor='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-1.5-3-1.5-5 0-7 1.5 2 1.5 4 0 7zM12 14.2c-1.5 3-1.5 5 0 7 1.5-2 1.5-4 0-7zM9.8 12c-3-1.5-5-1.5-7 0 2 1.5 4 1.5 7 0zM14.2 12c3-1.5 5-1.5 7 0-2 1.5-4 1.5-7 0z"/></svg>';
+const estrela='<svg viewBox="0 0 24 24"><path d="M12 2c.5 5 2.5 8 9 10-6.5 2-8.5 5-9 10-.5-5-2.5-8-9-10 6.5-2 8.5-5 9-10z"/></svg>';
+const pontos=[
+ 'Acredito que uma parceria gera resultados quando existe envolvimento genuíno dos dois lados. Meu compromisso vai além da divulgação: represento cada marca de forma autêntica, alinhando seus valores à confiança que construí com a minha audiência.',
+ 'Como atleta, criadora de conteúdo e embaixadora de marcas, tenho orgulho de ampliar a visibilidade de empresas que admiro, fortalecendo sua presença com públicos de diferentes regiões do Brasil e do exterior.',
+ 'Quero que cada marca seja lembrada, reconhecida e associada a experiências positivas. Por isso, trabalho apenas com produtos e serviços em que realmente acredito, preservando a credibilidade construída com a minha comunidade.',
+ 'Mais do que um trabalho, procuro criar conexões duradouras entre marcas e pessoas, gerando valor para os dois lados.'
+];
+$('#pontos').innerHTML=pontos.map((p,i)=>`<div class="ponto rv" style="--d:${i*.1}s">${i%2?estrela:flor}<p>${esc(p)}</p></div>`).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv, .nota').forEach(el=>io.observe(el));
+
+/* nav + progresso + parallax */
+const nav=$('#nav'), prog=$('#progresso');
+const pars=$$('.polaroid, .foto-hero .bilhete');
+let tick=false;
+function onScroll(){
+  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('solido', y>innerHeight*.75);
+  prog.style.transform=`scaleX(${h>0?y/h:0})`;
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* números */
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const curto=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e4?(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':fmt(n);
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function conta(el,alvo){
+  if(reduz){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=2000;
+  const passo=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmt(alvo*e);if(k<1)requestAnimationFrame(passo)};
+  requestAnimationFrame(passo);
+}
+function aplica(s){
+  const vals={seguidores:s.seguidores,interacoes_30d:s.interacoes_30d,publicacoes:s.publicacoes,media_stories:s.painel&&s.painel.media_stories};
+  $$('[data-count]').forEach(el=>{
+    const v=vals[el.dataset.count]; if(v==null) return;
+    el.dataset.alvo=v;
+    if(el.closest('.in')) conta(el,v);
+  });
+  $$('[data-stat="seguidores-curto"]').forEach(el=>el.textContent=curto(s.seguidores));
+  $$('[data-stat="publicacoes"]').forEach(el=>el.textContent=fmt(s.publicacoes));
+  if(s.painel){
+    if(s.painel.visualizacoes_30d) $('[data-fixo="visualizacoes_30d"]').textContent='+'+s.painel.visualizacoes_30d;
+    if(s.painel.contas_alcancadas_30d) $('[data-fixo="contas_alcancadas_30d"]').textContent='+'+s.painel.contas_alcancadas_30d;
+  }
+  if(s.atualizado_em){
+    const d=new Date(s.atualizado_em);
+    const txt=d.toLocaleString('pt-BR',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'});
+    $('#atualizado-txt').textContent=(s.ao_vivo?'Ao vivo do Instagram · ':'Atualizado do Instagram em ')+txt;
+    $('#atualizado-perfil').textContent='Dados do perfil atualizados em '+txt;
+  }
+  $('#fonte-num').textContent='Seguidores, publicações e interações vêm direto do Instagram, na hora. Visualizações, alcance, stories e público: painel profissional do Instagram.';
+}
+const ioNum=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.dataset.alvo)conta(el,+el.dataset.alvo)});ioNum.unobserve(e.target)}}),{threshold:.3});
+ioNum.observe($('.cartao-verde'));
+const reserva={atualizado_em:null,seguidores:29684,publicacoes:1244,interacoes_30d:13203,painel:{visualizacoes_30d:'22M',contas_alcancadas_30d:'12M',media_stories:1300}};
+aplica(reserva);
+const pega=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null);
+pega('/api/stats').catch(()=>null).then(s=>s&&s.seguidores?s:pega('/stats.json')).then(s=>{if(s&&s.seguidores)aplica(s)}).catch(()=>{});
+
+
+/* rotas: /midia-kit/sobre, /midia-kit/numeros ... */
+const secs=['sobre','conteudo','numeros','trabalhos','posicionamento','contato'];
+const base='/midia-kit';
+function vai(sec,suave){const el=sec==='topo'?document.body:document.getElementById(sec);if(!el)return;const y=sec==='topo'?0:el.getBoundingClientRect().top+scrollY-64;scrollTo({top:y,behavior:suave&&!reduz?'smooth':'auto'})}
+$$('[data-sec]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=a.dataset.sec;history.pushState({s},'',s==='topo'?base:base+'/'+s);vai(s,true)}));
+addEventListener('popstate',()=>{const s=location.pathname.split('/').filter(Boolean)[1];vai(s||'topo',true)});
+const inicial=location.pathname.split('/').filter(Boolean)[1];
+if(inicial&&secs.includes(inicial)){addEventListener('load',()=>setTimeout(()=>vai(inicial,false),60))}
+let atual=null;
+const ioSec=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;const alvo=id==='topo'?base:base+'/'+id;if(atual!==alvo&&location.pathname.startsWith(base)){atual=alvo;history.replaceState(null,'',alvo)}}}),{rootMargin:'-45% 0px -50% 0px'});
+['topo',...secs].forEach(id=>{const el=document.getElementById(id);if(el)ioSec.observe(el)});
+
+/* tilt nos cards */
+if(!reduz && matchMedia('(hover:hover)').matches){
+  $$('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+}
+
+/* formulário */
+const form=$('#briefing'), resp=$('#resposta');
+function texto(){
+  const f=$$('.formatos input:checked').map(i=>i.value).join(', ');
+  return `Oi, Chiara! Vim pelo teu mídia kit.\n\nNome: ${$('#f-nome').value}\nMarca: ${$('#f-marca').value}\nE-mail: ${$('#f-email').value}\nFormatos: ${f||'a definir'}\n\n${$('#f-msg').value}`;
+}
+function valida(){
+  for(const id of ['f-nome','f-marca','f-email']){const el=$('#'+id); if(!el.value.trim()||(el.type==='email'&&!el.checkValidity())){el.focus();resp.className='resposta on';resp.textContent='Preenche nome, marca e um e-mail válido, por favor.';return false}}
+  return true;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault(); if(!valida())return;
+  const url='https://wa.me/5551997823119?text='+encodeURIComponent(texto());
+  resp.className='resposta on';
+  resp.innerHTML='Mensagem pronta! Se o WhatsApp não abriu, <a href="'+url+'" target="_blank" rel="noopener">toca aqui</a> ou chama no +55 51 99782-3119.';
+  window.open(url,'_blank','noopener');
+});
+$('#por-email').addEventListener('click',()=>{
+  if(!valida())return;
+  const url='mailto:chiarapaskulin@gmail.com?subject='+encodeURIComponent('Parceria · '+$('#f-marca').value)+'&body='+encodeURIComponent(texto());
+  resp.className='resposta on';
+  resp.innerHTML='Abrindo teu e-mail. Se não abrir, escreve para chiarapaskulin@gmail.com.';
+  location.href=url;
+});
+}
+</script>
+</body>
+</html>
