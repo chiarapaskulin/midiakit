@@ -16,7 +16,7 @@
 :root{--verde:#1C2A22;--musgo:#2F403B;--creme:#F3EBDF;--papel:#EADFCD;--rosa:#E7A3BC;--rosa-forte:#C9688C;--azul:#C7D5E2;
   --serif:"Playfair Display",Georgia,serif;--script:"Pinyon Script",cursive;--caps:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0}html{overflow-x:clip}
 body{background:var(--verde);color:var(--creme);font:300 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100svh;position:relative}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:screen;z-index:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .85 0 0 0 0 .8 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -42,9 +42,23 @@ h1{font-family:var(--script);font-weight:400;font-size:clamp(46px,9vw,60px);line
 .redes a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--creme);color:var(--verde);transition:transform .3s,background .3s}
 .redes a:hover,.redes a:focus-visible{transform:translateY(-3px) rotate(-8deg);background:var(--rosa)}
 .redes svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.flor{width:110px;margin:26px auto 0;display:block;opacity:.95;animation:gira 30s linear infinite}
+.avatar .av-flor{position:absolute;left:-14px;bottom:-6px;width:54px;height:auto;border:0;border-radius:0;background:none;object-fit:contain;animation:balanca 5s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+@keyframes balanca{50%{transform:rotate(-12deg) translateY(-3px)}}
 @keyframes gira{to{transform:rotate(360deg)}}
-@media(max-width:959px){.flor{display:none}}
+.enf{position:fixed;pointer-events:none;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.enf-canto{left:-18px;top:-14px;width:clamp(110px,14vw,190px);animation:balanca 9s ease-in-out infinite;transform-origin:0 0}
+.enf-palma{left:-30px;bottom:-30px;width:clamp(80px,10vw,140px);opacity:.85;animation:balanca 11s ease-in-out infinite;transform-origin:0 100%}
+.enf-flor{right:-10px;bottom:-12px;width:clamp(110px,13vw,190px);opacity:.95}
+@media(max-width:959px){.enf-palma,.enf-flor{position:absolute}.enf-palma{display:none}.enf-flor{bottom:auto;top:0;right:-24px;width:110px;transform:rotate(180deg) scaleX(-1);opacity:.8}.enf-canto{position:absolute;width:118px}}
+.kit-cta{position:relative;display:block;margin:26px auto 0;max-width:340px;background:var(--rosa);color:var(--verde);text-decoration:none;border-radius:20px;padding:22px 22px 20px;text-align:left;box-shadow:0 18px 40px -22px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:visible}
+.kit-cta:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 26px 50px -24px rgba(0,0,0,.9)}
+.kit-cta:focus-visible{outline:3px solid var(--creme);outline-offset:3px}
+.kit-env{position:absolute;right:-14px;top:-26px;width:74px;transform:rotate(10deg);animation:balanca 4.5s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.kit-pre{display:block;font-family:var(--caps);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;opacity:.8}
+.kit-tit{display:block;font-family:var(--serif);font-size:24px;line-height:1.15;margin:6px 60px 12px 0}
+.kit-tit em{font-style:italic;color:#7a2747}
+.kit-link{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;background:var(--verde);color:var(--creme);border-radius:999px;padding:9px 16px}
+.kit-seta{transition:transform .3s}.kit-cta:hover .kit-seta{transform:translateX(5px)}
 .topo-lista{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0;color:#EDE2D2}
 h2 .script{font-family:var(--script);color:var(--rosa);font-size:1.15em;margin-left:4px}
@@ -56,49 +70,59 @@ h2 .script{font-family:var(--script);color:var(--rosa);font-size:1.15em;margin-l
 .busca svg{position:absolute;left:15px;top:50%;width:17px;height:17px;transform:translateY(-50%);stroke:#cfc4b4;fill:none;stroke-width:2}
 @media(max-width:600px){.busca{max-width:none}}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.cartao{position:relative;background:var(--creme);color:var(--verde);border-radius:18px;padding:16px 16px 16px 18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 14px 30px -20px rgba(0,0,0,.7);
+.cartao{position:relative;background:var(--creme);color:var(--verde);border-radius:18px;padding:14px 14px 14px 14px;display:grid;grid-template-columns:60px minmax(0,1fr) 30px;gap:14px;align-items:center;box-shadow:0 14px 30px -20px rgba(0,0,0,.7);
   opacity:0;transform:translateY(22px);animation:entra .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + .15s);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 @keyframes entra{to{opacity:1;transform:none}}
 .cartao:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(0,0,0,.8)}
-.cartao:nth-child(4n+2){background:#F6DCE5}.cartao:nth-child(4n+3){background:var(--papel)}.cartao:nth-child(4n+4){background:#DCE5EE}
-.mono{width:52px;height:52px;border-radius:50%;background:var(--verde);color:var(--creme);display:grid;place-items:center;font-family:var(--serif);font-size:21px;font-style:italic;transition:transform .4s}
+.cartao::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--rosa);opacity:0;transition:opacity .3s}
+.cartao:hover::before{opacity:1}
+.mono{position:relative;width:60px;height:60px;border-radius:50%;background:var(--verde);color:var(--creme);display:grid;place-items:center;font-family:var(--serif);font-size:21px;font-style:italic;transition:transform .4s;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(201,104,140,.45)}
+.mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 .cartao:hover .mono{transform:rotate(-10deg) scale(1.06)}
 .nome{font-family:var(--serif);font-size:19px;line-height:1.2;font-weight:500;text-decoration:none;display:block}
 .nome::after{content:"";position:absolute;inset:0;border-radius:18px}
 .nome:focus-visible{outline:none}.nome:focus-visible::after{outline:3px solid var(--rosa-forte);outline-offset:2px}
 .sub{font-size:13.5px;color:#4b554e;margin-top:2px}
-.acoes{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.acoes{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .cupom{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 14px;border:1.5px dashed var(--verde);border-radius:10px;background:rgba(255,255,255,.55);font:600 14px var(--sans);letter-spacing:.12em;cursor:pointer;color:var(--verde);transition:background .25s}
 .cupom .c{white-space:nowrap}
 .cupom .copiar{background:var(--verde);color:var(--creme);border-radius:7px;padding:6px 10px;font-size:12px;letter-spacing:.04em;font-weight:500;transition:background .25s}
 .cupom:hover .copiar,.cupom:focus-visible .copiar{background:var(--rosa-forte)}
 .cupom:focus-visible{outline:3px solid var(--rosa-forte);outline-offset:2px}
 .cupom.ok{background:#fff}.cupom.ok .copiar{background:#2E8B57}
-.ir{font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:4px;padding:8px 4px}
-.ir .seta{transition:transform .25s}.cartao:hover .ir .seta{transform:translate(3px,-3px)}
+.ir{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(28,42,34,.22);transition:background .3s,color .3s,transform .3s;align-self:center}
+.ir svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cartao:hover .ir{background:var(--verde);color:var(--creme);transform:rotate(8deg)}
 .vazio{grid-column:1/-1;text-align:center;color:#cfc4b4;padding:30px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--rosa);color:var(--verde);padding:12px 22px;border-radius:999px;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:10;max-width:calc(100% - 32px);text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--rosa);color:var(--verde);padding:12px 22px;border-radius:999px;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:10;max-width:calc(100% - 32px);text-align:center}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
 footer{position:relative;z-index:1;text-align:center;font-size:13px;color:#a99f90;padding:10px 16px 34px}
 footer .script{font-family:var(--script);font-size:24px;color:var(--rosa)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<img class="enf enf-canto" src="/img/enfeites/margarida-canto.webp" alt="" aria-hidden="true">
+<img class="enf enf-palma" src="/img/enfeites/palmeira.webp" alt="" aria-hidden="true">
+<img class="enf enf-flor" src="/img/enfeites/flor-rosa.webp" alt="" aria-hidden="true">
 <main class="pagina">
   <aside class="perfil">
-    <div class="avatar"><div class="blob"></div><img src="/img/capa.webp" alt="Foto da Chiara"><span class="estrela" aria-hidden="true">✦</span></div>
+    <div class="avatar"><div class="blob"></div><img src="/img/capa.webp" alt="Foto da Chiara"><span class="estrela" aria-hidden="true">✦</span><img class="av-flor" src="/img/enfeites/margarida.webp" alt="" aria-hidden="true"></div>
     <h1>Chiara Paskulin</h1>
     <div class="arroba">@chiarapaskulin</div>
-    <p class="bio">Concilio uma rotina maluca com a vida de atleta 💙<br>Viciada em endorfina 🔥 CrossFit · Saúde · Rotina</p>
+    <p class="bio">Concilio uma rotina maluca com a vida de atleta<br>Viciada em endorfina<br>CrossFit · Saúde · Rotina</p>
     <div class="chip" id="chip" hidden><i></i><span><b id="seg">29,7 mil</b> pessoas me acompanham</span></div>
     <nav class="redes" aria-label="Redes sociais">
       <a href="https://www.instagram.com/chiarapaskulin/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
       <a href="https://www.tiktok.com/@chiarapaskulin" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>
       <a href="https://www.youtube.com/@chiarapaskulin" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
-      <a href="https://spotify.com/@chiarapaskulin" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c2-.5 4-.3 5.6.6"/></svg></a>
     </nav>
-    <svg class="flor" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="#F6F0E6" id="petalas"></g><circle r="15" fill="#E3A73A"/><circle r="9" fill="#F2C14E"/></svg>
+    <a class="kit-cta" href="/midia-kit" data-k="kit">
+      <img class="kit-env" src="/img/enfeites/envelope.webp" alt="" aria-hidden="true">
+      <span class="kit-pre">Para marcas</span>
+      <span class="kit-tit">Vamos criar <em>algo incrível</em> juntos?</span>
+      <span class="kit-link">Conheça meu mídia kit <span class="kit-seta" aria-hidden="true">→</span></span>
+    </a>
   </aside>
 
   <section aria-labelledby="t-cupons">
@@ -112,65 +136,67 @@ footer .script{font-family:var(--script);font-size:24px;color:var(--rosa)}
     <div class="lista" id="lista"></div>
   </section>
 </main>
-<footer><span class="script">Chiara Paskulin</span><br>Atleta · Criadora de conteúdo · Porto Alegre</footer>
+<footer><span class="script">Chiara Paskulin</span><br>Atleta · Criadora de conteúdo · Engenheira de Software · Porto Alegre</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Para editar: [nome, cupom (ou ''), link, descrição curta (ou '')]
+// Para editar: [nome, cupom (ou ''), link, descrição (ou ''), id curto, logo em /img/logos/]
+// A ordem aqui é a ordem na página.
 const parceiros=[
- ['Kaisan','CHIARA','https://www.kaisan.com.br/',''],
- ['Growth Suplementos','CHIARA','https://www.gsuplementos.com.br/','Suplementos'],
- ['Velites EUA','CHIARA15','https://usa.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit'],
- ['Velites Europa','CHIARA10','https://eu.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit'],
- ['Under Armour','CHIARA','https://www.underarmour.com.br/','Roupas e tênis'],
- ['Plant Power · Ultracoffee · Jungle','CHIARA','https://www.positivemarket.com.br/suplementos-veganos','Suplementos veganos'],
- ['Liquidz','CHIARA','https://go.liquidz.com.br/chiara',''],
- ['Mais Pura','CHIARA','https://www.maispura.ind.br/',''],
- ['Brufort','CHIARA','https://www.brufort.com/',''],
- ['Mirror Equestrian','CHIARA','https://mirrorequestrian.com.br/',''],
- ['Foco Radical','CHIARA','https://www.focoradical.com.br/',''],
- ['Abraão Masso','CHIARA','https://www.instagram.com/abraao_massoterapeuta/','Massoterapia'],
- ['Arts Tefi','CHIARA','https://www.instagram.com/arts.tefi/',''],
- ['Nutricionista Carol Figueira','','https://www.instagram.com/nutricarolfigueira','Nutrição'],
- ['Maçaix','','https://macaix.com/',''],
- ['Shopee','','https://collshp.com/chiarapaskulin','Meus achadinhos']
+ ['Kaisan','CHIARA','https://www.kaisan.com.br/','Moda Fitness','kaisan','kaisan'],
+ ['Growth Suplementos','CHIARA','https://www.gsuplementos.com.br/','','growth','growth'],
+ ['Velites EUA','CHIARA15','https://usa.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit','velites-eua','velites'],
+ ['Velites Europa','CHIARA10','https://eu.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit','velites-europa','velites'],
+ ['Under Armour','CHIARA','https://www.underarmour.com.br/','Roupas e tênis','underarmour','underarmour'],
+ ['Plant Power · Ultracoffee · Jungle','CHIARA','https://www.positivemarket.com.br/suplementos-veganos','Suplementos veganos','plantpower','plantpower'],
+ ['Shopee','','https://collshp.com/chiarapaskulin','Meus achadinhos','shopee','shopee'],
+ ['Liquidz','CHIARA','https://go.liquidz.com.br/chiara','Repositor de Eletrólitos','liquidz','liquidz'],
+ ['Mais Pura','CHIARA','https://www.maispura.ind.br/','','maispura','maispura'],
+ ['Abraão Massoterapeuta','CHIARA','https://www.instagram.com/abraao_massoterapeuta/','Liberação miofascial, massagem relaxante e drenagem','abraao','abraao'],
+ ['Nutricionista Carol Figueira','','https://www.instagram.com/nutricarolfigueira','','carol','carol'],
+ ['Brufort','CHIARA','https://www.brufort.com/','Suplementos e cosméticos para animais de grande porte','brufort','brufort'],
+ ['Mirror Equestrian','CHIARA','https://mirrorequestrian.com.br/','Moda Equestre','mirror','mirror'],
+ ['Foco Radical','CHIARA','https://www.focoradical.com.br/','Fotos do teu treino aqui','foco','foco'],
+ ['Arts Tefi','CHIARA','https://www.instagram.com/arts.tefi/','Acessórios Equestres','artstefi','artstefi']
 ];
 const ini=n=>n.split(/[\s·]+/).filter(w=>/^[A-ZÀ-Ú]/.test(w)).slice(0,2).map(w=>w[0]).join('')||n[0];
+// contagem de cliques (anônima): home, mídia kit, site de cada parceiro, cupom copiado
+const conta=k=>{try{const b=JSON.stringify({k});navigator.sendBeacon?navigator.sendBeacon('/api/clique',new Blob([b],{type:'application/json'})):fetch('/api/clique',{method:'POST',body:b,keepalive:true})}catch{}};
 function desenha(f=''){
   const q=f.trim().toLowerCase();
   const itens=parceiros.filter(p=>!q||(p[0]+' '+p[3]).toLowerCase().includes(q));
   $('#lista').innerHTML=itens.length?itens.map((p,i)=>`<article class="cartao" style="--i:${i}">
-    <div class="mono" aria-hidden="true">${esc(ini(p[0]))}</div>
-    <div>
-      <a class="nome" href="${esc(p[2])}" target="_blank" rel="noopener">${esc(p[0])}</a>
+    <div class="mono" aria-hidden="true"><span>${esc(ini(p[0]))}</span><img src="/img/logos/${esc(p[5])}.webp" alt="" loading="lazy"></div>
+    <div class="info">
+      <a class="nome" href="${esc(p[2])}" target="_blank" rel="noopener" data-k="p:${esc(p[4])}">${esc(p[0])}</a>
       ${p[3]?`<div class="sub">${esc(p[3])}</div>`:''}
-      <div class="acoes">
-        ${p[1]?`<button class="cupom" type="button" data-c="${esc(p[1])}" aria-label="Copiar cupom ${esc(p[1])}"><span class="c">${esc(p[1])}</span><span class="copiar">Copiar</span></button>`:''}
-        <span class="ir">${p[1]?'Ir pro site':'Ver'} <span class="seta">↗</span></span>
-      </div>
-    </div></article>`).join(''):'<p class="vazio">Nenhuma marca encontrada.</p>';
+      ${p[1]?`<div class="acoes"><button class="cupom" type="button" data-c="${esc(p[1])}" data-k="c:${esc(p[4])}" aria-label="Copiar cupom ${esc(p[1])}"><span class="c">${esc(p[1])}</span><span class="copiar">Copiar</span></button></div>`:''}
+    </div>
+    <span class="ir" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></article>`).join(''):'<p class="vazio">Nenhuma marca encontrada.</p>';
 }
 desenha();
+$('#lista').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('#busca').addEventListener('input',e=>desenha(e.target.value));
 
 let tt;
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)conta(a.dataset.k)});
+conta('home');
 $('#lista').addEventListener('click',async e=>{
   const b=e.target.closest('.cupom'); if(!b) return;
   e.preventDefault();
-  const c=b.dataset.c;
+  const c=b.dataset.c; conta(b.dataset.k);
   try{await navigator.clipboard.writeText(c);b.classList.add('ok');b.querySelector('.copiar').textContent='Copiado!';toast(`Cupom ${c} copiado 💖`);setTimeout(()=>{b.classList.remove('ok');b.querySelector('.copiar').textContent='Copiar'},2200)}
   catch{toast(`Cupom: ${c}`)}
 });
 
-$('#petalas').innerHTML=Array.from({length:14},(_,i)=>`<ellipse rx="8" ry="27" transform="rotate(${i*360/14}) translate(0 -30)"/>`).join('');
 
 const curto=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
 const pega=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null);
-pega('/api/stats').catch(()=>null).then(s=>s&&s.seguidores?s:pega('/stats.json')).then(s=>{if(s&&s.seguidores){$('#seg').textContent=curto(s.seguidores);$('#chip').hidden=false}}).catch(()=>{});
+pega('/api/stats').catch(()=>null).then(s=>s&&s.seguidores?s:pega('/stats.json')).then(s=>{if(s&&s.seguidores){$('#seg').textContent=curto(s.seguidores+(s.tiktok_seguidores||0));$('#chip').hidden=false}}).catch(()=>{});
 }
 </script>
 </body>

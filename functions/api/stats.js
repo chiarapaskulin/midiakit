@@ -12,6 +12,17 @@ async function ig(path, params, env) {
   return j;
 }
 
+// Seguidores do TikTok: lidos da página pública do perfil (sem login). Se falhar, usa o stats.json.
+async function tiktok() {
+  try {
+    const r = await fetch("https://www.tiktok.com/@chiarapaskulin", {
+      headers: { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36", "accept-language": "pt-BR,pt;q=0.9" },
+    });
+    const m = (await r.text()).match(/"followerCount":(\d+)/);
+    return m && +m[1] > 0 ? +m[1] : null;
+  } catch { return null; }
+}
+
 function resposta(obj, extra = {}) {
   return new Response(JSON.stringify(obj), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${CACHE_SEG}`, ...extra },
@@ -46,6 +57,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
       interacoes_30d: recentes.reduce((s, p) => s + (p.like_count || 0) + (p.comments_count || 0), 0),
       posts_30d: recentes.length,
       painel: base.painel || {},
+      tiktok_seguidores: (await tiktok()) || base.tiktok_seguidores || null,
       ao_vivo: true,
     };
     // Insights: só funcionam quando o token tiver instagram_manage_insights

@@ -47,7 +47,15 @@ const stats = {
   // Números do painel profissional: ficam como estão até o token ter a permissão
   // instagram_manage_insights; aí dá para buscá-los aqui também.
   painel: anterior.painel || {},
+  tiktok_seguidores: anterior.tiktok_seguidores,
 };
+
+// Seguidores do TikTok (lidos da página pública do perfil; se falhar, fica o último número)
+try {
+  const h = await (await fetch("https://www.tiktok.com/@chiarapaskulin", { headers: { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36", "accept-language": "pt-BR,pt;q=0.9" } })).text();
+  const m = h.match(/"followerCount":(\d+)/);
+  if (m && +m[1] > 0) stats.tiktok_seguidores = +m[1];
+} catch {}
 
 // Tenta os insights (só funciona com instagram_manage_insights)
 try {
