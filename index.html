@@ -602,16 +602,17 @@ function aplica(s){
   if(s.atualizado_em){
     const d=new Date(s.atualizado_em);
     const txt=d.toLocaleString('pt-BR',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'});
-    $('#atualizado-txt').textContent='Atualizado do Instagram em '+txt;
+    $('#atualizado-txt').textContent=(s.ao_vivo?'Ao vivo do Instagram · ':'Atualizado do Instagram em ')+txt;
     $('#atualizado-perfil').textContent='Dados do perfil atualizados em '+txt;
   }
-  $('#fonte-num').textContent='Seguidores, publicações e interações vêm direto do Instagram e se atualizam sozinhos. Visualizações, alcance, stories e público: painel profissional do Instagram.';
+  $('#fonte-num').textContent='Seguidores, publicações e interações vêm direto do Instagram, na hora. Visualizações, alcance, stories e público: painel profissional do Instagram.';
 }
 const ioNum=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.dataset.alvo)conta(el,+el.dataset.alvo)});ioNum.unobserve(e.target)}}),{threshold:.3});
 ioNum.observe($('.cartao-verde'));
 const reserva={atualizado_em:null,seguidores:29684,publicacoes:1244,interacoes_30d:13203,painel:{visualizacoes_30d:'22M',contas_alcancadas_30d:'12M',media_stories:1300}};
 aplica(reserva);
-fetch('stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&s.seguidores)aplica(s)}).catch(()=>{});
+const pega=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null);
+pega('api/stats').catch(()=>null).then(s=>s&&s.seguidores?s:pega('stats.json')).then(s=>{if(s&&s.seguidores)aplica(s)}).catch(()=>{});
 
 /* tilt nos cards */
 if(!reduz && matchMedia('(hover:hover)').matches){

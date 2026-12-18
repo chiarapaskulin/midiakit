@@ -3,3 +3,6 @@ urls-canva.txt
 tmp/
 .env
 .DS_Store
+.dev.vars
+.wrangler/
+node_modules/
