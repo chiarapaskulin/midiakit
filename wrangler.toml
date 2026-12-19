@@ -1,0 +1,8 @@
+name = "chiarapaskulin"
+pages_build_output_dir = "."
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chiarapaskulin-cliques"
+database_id = "b17756dd-a1f6-45ac-aa2d-8dce20189f96"
