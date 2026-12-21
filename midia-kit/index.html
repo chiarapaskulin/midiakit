@@ -231,7 +231,7 @@ nav .btn{min-height:42px;padding:0 20px}
 .ponto svg{width:26px;fill:none;stroke:var(--rosa-forte);stroke-width:1.4}
 .ponto p{margin:0}
 .foto-azul{position:relative;align-self:end;max-width:440px;justify-self:end;width:100%}
-.foto-azul .blob{position:absolute;inset:22% -20% 0 0;background:#F3D3DD;border-radius:60% 40% 0 0/50% 50% 0 0}
+
 .foto-azul img{position:relative;width:100%}
 .lema{background:var(--verde);color:var(--creme);padding:34px 0}
 .lema .wrap{display:flex;justify-content:center;gap:clamp(20px,6vw,80px);flex-wrap:wrap;font-family:var(--script);font-size:clamp(30px,3.6vw,46px);line-height:1.1;text-align:center}
@@ -501,6 +501,50 @@ textarea{min-height:76px}
   .enf{max-width:22vw}
 }
 
+/* ===== rodada 3 ===== */
+.flor-topo{position:absolute;left:0;top:0;width:clamp(130px,13vw,220px);z-index:55;animation:none}
+nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
+.enf-cavalo{padding:7px 7px 18px;background:#FBF8F2;width:clamp(130px,11vw,190px);bottom:clamp(150px,22vh,230px);transform:rotate(-6deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.enf-cavalo img{display:block;width:100%;aspect-ratio:254/172;object-fit:cover}
+.enf-cavalo .fita{width:44%;height:20px;top:-10px}
+.perfil{padding:min(22px,2.4vh) 22px;border:12px solid var(--azul)}
+.perfil-fita{position:absolute;left:50%;top:-44px;width:120px;transform:translateX(-50%) rotate(-2deg);z-index:2}
+.ig-topo{display:flex;gap:18px;align-items:center}
+.ig-foto{width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #dbdbdb}
+.ig-nome{font-weight:600;font-size:14px;line-height:1.3;color:#111}
+.ig-cont{display:flex;gap:20px;margin-top:6px;font-size:13px;color:#333}
+.ig-cont strong{display:block;font-weight:600;font-size:15px;color:#111}
+.ig-cat{margin-top:1.4vh;font-size:13px;color:#737373}
+.ig-bio{font-size:13.5px;line-height:1.45;color:#111;white-space:pre-line}
+.ig-link{display:inline-flex;align-items:center;gap:5px;margin-top:.6vh;font-size:13.5px;font-weight:500;color:#00376b;text-decoration:none}
+.ig-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cl-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grade-num{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cartao-verde{display:flex;flex-direction:column}.cartao-verde .grade-num{flex:1;align-content:space-evenly}
+.n .v{font-size:clamp(34px,min(4.4vw,6.2vh),64px)}
+@media(min-width:901px) and (max-height:820px){.citacao{display:none}.ig-bio{font-size:12px;line-height:1.3}.ig-foto{width:62px;height:62px}.ig-cat{margin-top:6px}.nota h3{margin-bottom:6px}.perfil{padding:14px 18px}.grade-num{gap:1.6vh 30px}.n .r small{display:none}}
+.coracao-tit{display:inline-block;width:.8em;vertical-align:middle;margin-left:.2em}
+.foto-azul{z-index:2}
+.foto-azul .enf{position:absolute;max-height:none;margin:0;height:auto}
+.foto-azul .moldura{right:-14%;top:4%;width:44%;z-index:0;transform:rotate(4deg)}
+.foto-azul .fita-mold{right:2%;top:1%;width:24%;z-index:3;transform:rotate(6deg)}
+.foto-azul .marg-mold{right:-10%;top:12%;width:34%;z-index:3}
+.foto-azul .cor-mold{right:-8%;top:44%;width:20%;z-index:3}
+.foto-azul img:not(.enf){position:relative;z-index:2}
+.onda-rosa{right:0;bottom:0;width:min(52vw,calc(100svh * .62));z-index:0;filter:none}
+.posicao>.wrap{position:relative;z-index:2}
+.lema{position:relative;z-index:3}
+.canais{flex-wrap:nowrap;gap:10px 22px}
+.canal{white-space:nowrap}
+@media(max-width:900px){
+  .flor-topo{width:110px}
+  nav:not(.solido) .logo{margin-left:74px}
+  .canais{flex-wrap:wrap}
+  .ig-foto{width:60px;height:60px}
+  .foto-azul .moldura,.foto-azul .fita-mold{display:none}
+  .onda-rosa{width:70vw}
+}
+
 /* celular baixinho (iPhone SE etc.) */
 @media(max-width:900px) and (max-height:740px){
   .foto-hero img:not(.enf):not(.bilhete){max-height:26svh}
@@ -545,9 +589,9 @@ textarea{min-height:76px}
 </nav>
 
 <header class="hero grain escuro" id="topo">
-  <img class="enf" src="/img/enfeites/margarida-canto.webp" alt="" style="left:-10px;top:56px;width:clamp(120px,13vw,210px);transform-origin:0 0;animation:balanca 9s ease-in-out infinite">
+  <img class="enf flor-topo" src="/img/enfeites/margarida-canto.webp" alt="">
   <img class="enf" src="/img/enfeites/palmeira.webp" alt="" style="left:-24px;bottom:40px;width:clamp(80px,8vw,140px);transform-origin:0 100%;animation:balanca 11s ease-in-out infinite">
-  <img class="enf enf-cavalo" src="/img/enfeites/polaroid-cavalo-campo.webp" alt="">
+  <div class="enf enf-cavalo polaroid"><span class="fita"></span><img src="/img/cavalo-campo.webp" alt=""></div>
   <img class="enf" src="/img/enfeites/coracao-1.webp" alt="" style="left:6%;top:36%;width:38px;opacity:.9">
   <span class="brilho" style="left:22%;top:18%;font-size:22px">✦</span>
   <span class="brilho" style="left:44%;top:70%;font-size:14px;animation-delay:1s">✦</span>
@@ -562,7 +606,7 @@ textarea{min-height:76px}
       </div>
       <div class="nome">CHIARA PASKULIN</div>
       <div class="divisor"><i></i><b></b><i></i></div>
-      <div class="papeis">Atleta · Criadora de conteúdo · Comunicadora<br>Empreendedora · Engenheira de software</div>
+      <div class="papeis">Atleta · Criadora de conteúdo<br>Empreendedora · Engenheira de software</div>
       <div class="hero-cta">
         <a class="btn" href="/midia-kit/contato" data-sec="contato">Quero fechar uma parceria <span class="seta">→</span></a>
         <a class="btn contorno" href="/midia-kit/numeros" data-sec="numeros">Ver os números</a>
@@ -570,7 +614,7 @@ textarea{min-height:76px}
     </div>
     <div class="foto-hero">
       <div class="blob"></div>
-      <img class="bilhete" src="/img/enfeites/bilhete.webp" alt="" aria-hidden="true"><img class="enf flor-foto" src="/img/enfeites/flor-rosa.webp" alt="">
+      <img class="bilhete" src="/img/enfeites/bilhete.webp" alt="" aria-hidden="true"><img class="enf flor-foto" src="/img/enfeites/flor-rosa-2.webp" alt="">
       <img src="/img/capa.webp" alt="Chiara tirando uma selfie no espelho com o celular" width="757" height="883">
     </div>
   </div>
@@ -642,7 +686,7 @@ textarea{min-height:76px}
   <div class="wrap">
     <h2 class="rv">O que você encontra<span class="script">no meu conteúdo</span></h2>
     <div class="pilares" id="pilares-lista"></div>
-    <div class="missao rv"><img class="enf" src="/img/enfeites/fita-poa.webp" alt="" style="left:50%;top:-22px;width:110px;transform:translateX(-50%) rotate(-3deg)">Minha missão é inspirar pessoas a encontrarem equilíbrio entre <span class="script">saúde, prazeres e qualidade de vida</span></div>
+    <div class="missao rv"><img class="enf" src="/img/enfeites/fita-poa.webp" alt="" style="left:50%;top:-44px;width:110px;transform:translateX(-50%) rotate(-3deg)">Minha missão é inspirar pessoas a encontrarem equilíbrio entre <span class="script">saúde, prazeres e qualidade de vida</span></div>
   </div>
 </section>
 
@@ -659,39 +703,47 @@ textarea{min-height:76px}
         <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9l-6 5 2 8-6-4.4L6 22l2-8-6-5 7.4-.4z"/></svg>
         <div class="caps">Instagram · @chiarapaskulin</div>
         <div class="grade-num">
-          <div class="n"><div class="v" data-count="seguidores">0</div><div class="r">Seguidores<small>número ao vivo do perfil</small></div></div>
+          <div class="n"><div class="v" data-count="seguidores">0</div><div class="r">Seguidores<small>atualizado em tempo real</small></div></div>
           <div class="n"><div class="v" data-count="interacoes_30d">0</div><div class="r">Curtidas e comentários<small>nos posts dos últimos 30 dias</small></div></div>
           <div class="n"><div class="v" data-fixo="visualizacoes_30d">+22M</div><div class="r">Visualizações<small>últimos 30 dias, painel profissional</small></div></div>
           <div class="n"><div class="v" data-fixo="contas_alcancadas_30d">+12M</div><div class="r">Contas alcançadas<small>últimos 30 dias, painel profissional</small></div></div>
           <div class="n"><div class="v" data-count="media_stories">0</div><div class="r">Média de views<small>por story</small></div></div>
-          <div class="n"><div class="v" data-count="publicacoes">0</div><div class="r">Publicações<small>conteúdo desde o início do perfil</small></div></div>
         </div>
       </div>
       <div class="lado">
         <div class="perfil rv rv-dir">
-          <div class="perfil-topo">
-            <img src="/img/capa.webp" alt="" loading="lazy">
-            <div><b>chiarapaskulin</b>
-              <div class="perfil-cont"><div><strong data-stat="publicacoes">1.244</strong>posts</div><div><strong data-stat="seguidores-curto">29,6 mil</strong>seguidores</div></div>
+          <img class="perfil-fita" src="/img/enfeites/fita-azul.webp" alt="">
+          <div class="ig-topo">
+            <img class="ig-foto" id="ig-foto" src="/img/perfil.webp" alt="Foto de perfil da Chiara" loading="lazy">
+            <div class="ig-dados">
+              <div class="ig-nome" id="ig-nome">Chiara Paskulin 🦊 | crossfit, treinos, dicas, lifestyle</div>
+              <div class="ig-cont">
+                <div><strong data-stat="publicacoes">1.248</strong>posts</div>
+                <div><strong data-stat="seguidores-curto">29,7 mil</strong>seguidores</div>
+                <div><strong id="ig-seguindo">4.058</strong>seguindo</div>
+              </div>
             </div>
           </div>
-          <div class="bio">Atleta
-Concilio uma rotina maluca com a vida de atleta
-Viciada em endorfina
-CrossFit • Saúde • Rotina</div>
-          <div class="atualizado" id="atualizado-perfil"></div>
+          <div class="ig-cat">Atleta</div>
+          <div class="ig-bio" id="ig-bio">Concilio uma rotina maluca com a vida de atleta 💙
+Viciada em endorfina 🔥
+🏋🏼‍♀️ CrossFit • Saúde • Rotina
+🏷️ CHIARA
+⚙️ @velitessport
+Software Engineer</div>
+          <a class="ig-link" id="ig-link" href="http://linkme.bio/chiarapaskulin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>linkme.bio/chiarapaskulin</span></a>
         </div>
         <div class="publico" id="publico">
-          <div class="nota rv" style="--d:.1s"><h3>Público</h3>
+          <div class="nota rv" style="--d:.1s" id="n-genero"><h3>Público</h3>
             <div class="barra"><div class="l"><span>Mulheres</span><b>76%</b></div><div class="t"><i style="--p:76%"></i></div></div>
             <div class="barra"><div class="l"><span>Homens</span><b>24%</b></div><div class="t"><i style="--p:24%"></i></div></div>
           </div>
-          <div class="nota rv" style="--d:.2s"><h3>Idade</h3>
+          <div class="nota rv" style="--d:.2s" id="n-idade"><h3>Idade</h3>
             <div class="barra"><div class="l"><span>25 a 34</span><b>47%</b></div><div class="t"><i style="--p:47%"></i></div></div>
             <div class="barra"><div class="l"><span>18 a 24</span><b>25%</b></div><div class="t"><i style="--p:25%"></i></div></div>
           </div>
           <div class="nota rv" style="--d:.3s"><h3>Cidades</h3>
-            <ul class="cidades"><li>Porto Alegre</li><li>São Paulo</li><li>Florianópolis</li><li>Curitiba</li><li>Rio de Janeiro</li></ul>
+            <ul class="cidades" id="n-cidades"><li>Porto Alegre</li><li>São Paulo</li><li>Florianópolis</li><li>Curitiba</li><li>Rio de Janeiro</li></ul>
           </div>
         </div>
       </div>
@@ -699,7 +751,6 @@ CrossFit • Saúde • Rotina</div>
     <div class="citacao rv">
       <blockquote>“Uma comunidade construída através de constância, autenticidade e conexão real.”</blockquote>
     </div>
-    <p class="fonte" id="fonte-num"></p>
   </div>
 </section>
 
@@ -708,18 +759,13 @@ CrossFit • Saúde • Rotina</div>
   <img class="enf" src="/img/enfeites/lirio.webp" alt="" style="right:-16px;bottom:-10px;width:clamp(110px,11vw,190px)">
   <div class="wrap">
     <div class="cl-topo">
-      <h2 class="rv">Link da bio<span class="script">quem me segue, clica</span></h2>
+      <h2 class="rv">Link da bio</h2>
       <p class="cl-intro rv">Meus seguidores usam meu link da bio para comprar das marcas parceiras. Estes números são contados direto no meu site, sem estimativa.</p>
     </div>
     <div class="cl-grade">
       <div class="cl-n rv"><div class="v" data-cl="home">0</div><div class="r">Visitas no link da bio<small>últimos 30 dias</small></div></div>
       <div class="cl-n rv" style="--d:.1s"><div class="v" data-cl="parceiros">0</div><div class="r">Cliques para sites parceiros<small>últimos 30 dias</small></div></div>
-      <div class="cl-n rv" style="--d:.2s"><div class="v" data-cl="cupons">0</div><div class="r">Cupons copiados<small>últimos 30 dias</small></div></div>
       <div class="cl-n rv" style="--d:.3s"><div class="v" data-cl="taxa">0</div><div class="r">Taxa de clique<small>cliques em parceiros por visita</small></div></div>
-    </div>
-    <div class="cl-top rv">
-      <h3 class="caps">Parceiros mais clicados <span id="cl-desde"></span></h3>
-      <div id="cl-lista"></div>
     </div>
   </div>
 </section>
@@ -735,11 +781,11 @@ CrossFit • Saúde • Rotina</div>
 </section>
 
 <section class="posicao grain tela" id="posicionamento">
-  <img class="enf" src="/img/enfeites/papel-flores.webp" alt="" style="left:0;top:60px;width:clamp(130px,13vw,220px);transform:scaleY(-1)">
-  <img class="enf" src="/img/enfeites/clipe.webp" alt="" style="left:58%;top:30%;width:26px;transform:rotate(-14deg)">
+  <img class="enf" src="/img/enfeites/flor-rosa-2.webp" alt="" style="left:-18px;top:70px;width:clamp(70px,7vw,120px);transform:rotate(-25deg)">
+  <img class="enf" src="/img/enfeites/raminho.webp" alt="" style="left:2%;top:calc(70px + 9vw);width:clamp(60px,6vw,100px);transform:rotate(35deg)">
   <div class="wrap">
     <div>
-      <h2 class="rv">Posicionamento<em>em trabalhos</em></h2>
+      <h2 class="rv">Posicionamento<em>em trabalhos <img class="coracao-tit" src="/img/enfeites/coracao-3.webp" alt=""></em></h2>
       <div class="aspas rv">
         <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="150" rx="292" ry="140" transform="rotate(-3 300 150)"/></svg>
         “Não apenas divulgo.<br><em>Construo confiança entre marcas e pessoas.”</em>
@@ -747,11 +793,15 @@ CrossFit • Saúde • Rotina</div>
       <div class="pontos" id="pontos"></div>
     </div>
     <div class="foto-azul rv rv-dir">
-      <div class="blob"></div>
+      <img class="enf moldura" src="/img/enfeites/moldura.webp" alt="">
+      <img class="enf fita-mold" src="/img/enfeites/fita-moldura.webp" alt="">
+      <img class="enf marg-mold" src="/img/enfeites/margarida-2.webp" alt="">
+      <img class="enf cor-mold" src="/img/enfeites/coracao-rosa.webp" alt="">
       <img src="/img/azul.webp" alt="Chiara de top e shorts azuis" loading="lazy" width="900" height="1350">
     </div>
   </div>
-  <div class="lema"><div class="wrap"><span class="rv">Confiança gera conexão.</span><span class="rv" style="--d:.2s">Conexão gera resultado.</span></div></div>
+  <img class="enf onda-rosa" src="/img/enfeites/foto-azul-canva.webp" alt="">
+  <div class="lema"><img class="enf" src="/img/enfeites/buque-margaridas.webp" alt="" style="left:-14px;bottom:4px;width:clamp(90px,9vw,150px)"><div class="wrap"><span class="rv">Confiança gera conexão.</span><span class="rv" style="--d:.2s">Conexão gera resultado.</span></div></div>
 </section>
 
 <section class="contato grain escuro tela" id="contato">
@@ -775,6 +825,7 @@ CrossFit • Saúde • Rotina</div>
           <input type="checkbox" id="fm-carrossel" value="Carrossel"><label for="fm-carrossel">Carrossel</label>
           <input type="checkbox" id="fm-tiktok" value="TikTok"><label for="fm-tiktok">TikTok</label>
           <input type="checkbox" id="fm-embaixadora" value="Embaixadora"><label for="fm-embaixadora">Embaixadora</label>
+          <input type="checkbox" id="fm-comunicadora" value="Comunicadora"><label for="fm-comunicadora">Comunicadora</label>
           <input type="checkbox" id="fm-evento" value="Evento"><label for="fm-evento">Evento</label>
         </div>
         <label class="cheio">Conta pra mim sobre a campanha<textarea id="f-msg" name="mensagem" rows="3" placeholder="Produto, objetivo, datas e o que não pode faltar"></textarea></label>
@@ -793,7 +844,7 @@ CrossFit • Saúde • Rotina</div>
   </div>
 </section>
 
-<footer><div class="wrap"><span class="script">Chiara Paskulin</span><span>Mídia kit · Porto Alegre, RS</span></div></footer>
+<footer><div class="wrap"><span class="script">Chiara Paskulin</span><span>Mídia Kit · Porto Alegre, RS</span></div></footer>
 
 <script>
 {
@@ -880,6 +931,22 @@ function aplica(s){
   $$('[data-stat="seguidores-curto"]').forEach(el=>el.textContent=curto(s.seguidores));
   $$('[data-stat="total-curto"]').forEach(el=>el.textContent=curto(s.seguidores+(s.tiktok_seguidores||0)));
   $$('[data-stat="publicacoes"]').forEach(el=>el.textContent=fmt(s.publicacoes));
+  const pf=s.perfil;
+  if(pf){
+    if(pf.name) $('#ig-nome').textContent=pf.name;
+    if(pf.biography) $('#ig-bio').textContent=pf.biography;
+    if(pf.website&&/^https?:\/\//.test(pf.website)){$('#ig-link').href=pf.website;$('#ig-link span').textContent=pf.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
+    if(pf.follows_count) $('#ig-seguindo').textContent=fmt(pf.follows_count);
+    if(pf.foto&&/^https:\/\//.test(pf.foto)){const im=new Image();im.onload=()=>{$('#ig-foto').src=pf.foto};im.src=pf.foto}
+  }
+  const pb=s.publico;
+  if(pb){
+    const barras=l=>l.map(([k,v])=>`<div class="barra"><div class="l"><span>${esc(k)}</span><b>${v}%</b></div><div class="t"><i style="--p:${v}%"></i></div></div>`).join('');
+    const gen={F:'Mulheres',M:'Homens'};
+    if(pb.genero) $('#n-genero').innerHTML='<h3>Público</h3>'+barras(pb.genero.map(([k,v])=>[gen[k]||k,v]));
+    if(pb.idade) $('#n-idade').innerHTML='<h3>Idade</h3>'+barras(pb.idade.map(([k,v])=>[k.replace('-',' a '),v]));
+    if(pb.cidades) $('#n-cidades').innerHTML=pb.cidades.map(c=>`<li>${esc(c)}</li>`).join('');
+  }
   if(s.painel){
     if(s.painel.visualizacoes_30d) $('[data-fixo="visualizacoes_30d"]').textContent='+'+s.painel.visualizacoes_30d;
     if(s.painel.contas_alcancadas_30d) $('[data-fixo="contas_alcancadas_30d"]').textContent='+'+s.painel.contas_alcancadas_30d;
@@ -888,13 +955,11 @@ function aplica(s){
     const d=new Date(s.atualizado_em);
     const txt=d.toLocaleString('pt-BR',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'});
     $('#atualizado-txt').textContent=(s.ao_vivo?'Ao vivo do Instagram · ':'Atualizado do Instagram em ')+txt;
-    $('#atualizado-perfil').textContent='Dados do perfil atualizados em '+txt;
   }
-  $('#fonte-num').textContent='Seguidores, publicações e interações vêm direto do Instagram, na hora. Visualizações, alcance, stories e público: painel profissional do Instagram.';
 }
 const ioNum=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.dataset.alvo)conta(el,+el.dataset.alvo)});ioNum.unobserve(e.target)}}),{threshold:.3});
 ioNum.observe($('.cartao-verde'));
-const reserva={atualizado_em:null,tiktok_seguidores:5191,seguidores:29684,publicacoes:1244,interacoes_30d:13203,painel:{visualizacoes_30d:'22M',contas_alcancadas_30d:'12M',media_stories:1300}};
+const reserva={atualizado_em:null,tiktok_seguidores:5191,seguidores:29684,publicacoes:1244,interacoes_30d:13203,painel:{visualizacoes_30d:'22M',contas_alcancadas_30d:'12M',media_stories:1000}};
 aplica(reserva);
 const pega=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null);
 pega('/api/stats').catch(()=>null).then(s=>s&&s.seguidores?s:pega('/stats.json')).then(s=>{if(s&&s.seguidores)aplica(s)}).catch(()=>{});
@@ -906,13 +971,8 @@ pega('/api/cliques').then(c=>{
   if(!c||!c.ativo) return;
   const sec=$('#cliques'); sec.hidden=false;
   const d=c.d30, taxa=d.home?Math.round(d.parceiros/d.home*100):0;
-  const v={home:d.home,parceiros:d.parceiros,cupons:d.cupons,taxa};
+  const v={home:d.home,parceiros:d.parceiros,taxa};
   $$('[data-cl]').forEach(el=>{const k=el.dataset.cl;el.dataset.alvo=v[k];el.dataset.suf=k==='taxa'?'%':'';el.textContent=fmt(v[k])+el.dataset.suf});
-  if(c.desde){const [y,m,dd]=c.desde.split('-');$('#cl-desde').textContent='· contando desde '+dd+'/'+m+'/'+y}
-  const top=Object.entries(c.parceiros||{}).map(([k,o])=>[k,o.cliques+o.cupons,o]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const max=top.length?top[0][1]:1;
-  $('#cl-lista').innerHTML=top.length?top.map(([k,n,o])=>`<div class="barra"><div class="l"><span>${esc(nomes[k]||k)}</span><b>${fmt(o.cliques)}<small> cliques</small>${o.cupons?` · ${fmt(o.cupons)}<small> cupons</small>`:''}</b></div><div class="t"><i style="--p:${Math.max(4,n/max*100)}%"></i></div></div>`).join(''):'<p class="cl-vazio">Os cliques aparecem aqui conforme as pessoas usam o link da bio.</p>';
-  io.observe($('.cl-top'));
   const ioCl=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('[data-cl]').forEach(el=>contaSuf(el,+el.dataset.alvo,el.dataset.suf));ioCl.disconnect()}}),{threshold:.3});
   ioCl.observe(sec);
 }).catch(()=>{});

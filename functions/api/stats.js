@@ -41,7 +41,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   try {
     const user = env.IG_USER_ID;
-    const perfil = await ig(user, { fields: "followers_count,media_count" }, env);
+    const perfil = await ig(user, { fields: "followers_count,media_count,follows_count,username,name,biography,website,profile_picture_url" }, env);
     const limite = Date.now() - 30 * 864e5;
     let posts = [], next = null, n = 0;
     do {
@@ -58,6 +58,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
       posts_30d: recentes.length,
       painel: base.painel || {},
       tiktok_seguidores: (await tiktok()) || base.tiktok_seguidores || null,
+      perfil: {
+        username: perfil.username, name: perfil.name, biography: perfil.biography, website: perfil.website,
+        follows_count: perfil.follows_count, foto: perfil.profile_picture_url,
+      },
       ao_vivo: true,
     };
     // Insights: só funcionam quando o token tiver instagram_manage_insights
@@ -72,6 +76,25 @@ export async function onRequestGet({ request, env, waitUntil }) {
         if (m.name === "reach") stats.painel.contas_alcancadas_30d = curto;
       }
     } catch {}
+    // Público (gênero, idade, cidades): também precisa de instagram_manage_insights
+    const demo = async (breakdown) => {
+      for (const extra of [{ timeframe: "this_month" }, {}]) {
+        try {
+          const j = await ig(`${user}/insights`, { metric: "follower_demographics", period: "lifetime", metric_type: "total_value", breakdown, ...extra }, env);
+          const res = j.data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
+          if (res.length) return res.map(r => [r.dimension_values[0], r.value]);
+        } catch {}
+      }
+      return null;
+    };
+    const pct = (lista) => { const t = lista.reduce((s, x) => s + x[1], 0) || 1; return lista.map(([k, v]) => [k, Math.round(v / t * 100)]).sort((a, b) => b[1] - a[1]); };
+    const [gen, idade, cid] = await Promise.all([demo("gender"), demo("age"), demo("city")]);
+    if (gen || idade || cid) {
+      stats.publico = {};
+      if (gen) stats.publico.genero = pct(gen.filter(g => g[0] !== "U"));
+      if (idade) stats.publico.idade = pct(idade).slice(0, 2);
+      if (cid) stats.publico.cidades = pct(cid).slice(0, 5).map(c => c[0].split(",")[0]);
+    }
     const r = resposta(stats);
     waitUntil(cache.put(chave, r.clone()));
     return r;

@@ -7,8 +7,15 @@
   "painel": {
     "visualizacoes_30d": "22M",
     "contas_alcancadas_30d": "12M",
-    "media_stories": 1300,
+    "media_stories": 1000,
     "fonte": "Painel profissional do Instagram"
   },
-  "tiktok_seguidores": 5191
+  "tiktok_seguidores": 5191,
+  "perfil": {
+    "username": "chiarapaskulin",
+    "name": "Chiara Paskulin 🦊 | crossfit, treinos, dicas, lifestyle",
+    "biography": "Concilio uma rotina maluca com a vida de atleta 💙\nViciada em endorfina 🔥\n🏋🏼‍♀️ CrossFit • Saúde • Rotina\n🏷️ CHIARA\n⚙️ @velitessport \nSoftware Engineer",
+    "website": "http://linkme.bio/chiarapaskulin",
+    "follows_count": 4058
+  }
 }
