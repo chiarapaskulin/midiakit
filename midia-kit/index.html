@@ -547,6 +547,7 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
 
 /* celular baixinho (iPhone SE etc.) */
 @media(max-width:900px) and (max-height:740px){
+  .n .r small{display:none!important}
   .foto-hero img:not(.enf):not(.bilhete){max-height:26svh}
   .midia{font-size:52px}.kit{font-size:44px}.logo-kit{padding:18px 14px 26px}
   .nome{font-size:17px}.papeis{font-size:9.5px}
@@ -569,6 +570,63 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
   .canais{margin-top:10px;padding-top:10px}.canal i{width:28px;height:28px}
   .contato .intro{display:none}
 }
+
+/* ===== rodada 4 ===== */
+.hero-cta{align-items:center}
+.brilho-cta{position:static;font-size:18px;margin-left:-4px}
+.enf-cavalo{padding:8px 8px 34px}
+.fonte-api{display:flex;align-items:center;gap:14px 20px;margin-top:2.4vh;flex-wrap:wrap}
+.fonte-api p{margin:0;font-size:13px;color:#6b6b6b;max-width:560px;line-height:1.45}
+.lirio-canto{right:0;bottom:0;width:clamp(110px,11vw,190px);transform:scaleX(-1)}
+.cliques{overflow:hidden}
+.cl-graf{margin-top:4vh;background:rgba(243,235,223,.05);border:1px solid rgba(243,235,223,.14);border-radius:18px;padding:min(24px,2.6vh) 26px min(18px,2vh)}
+.cl-graf-topo{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-bottom:1.6vh}
+.cl-graf h3{color:#EDE2D2;font-size:13px}
+.cl-leg{display:flex;gap:18px;font-size:13px;color:#e6dccd}
+.cl-leg span{display:inline-flex;align-items:center;gap:7px}.cl-leg i{width:10px;height:10px;border-radius:3px}
+.lg-v,.cl-dia .bv{background:rgba(237,226,210,.55)}.lg-c,.cl-dia .bc{background:var(--rosa)}
+.cl-barras{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:5px;height:min(20vh,170px);align-items:end;border-bottom:1px solid rgba(243,235,223,.2)}
+.cl-dia{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.cl-dia i{display:block;width:42%;min-height:2px;height:0;border-radius:3px 3px 0 0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.cl-graf.in .cl-dia i{height:var(--h)}
+.cl-eixo{display:flex;justify-content:space-between;font-size:12px;color:#cfc4b4;margin-top:8px}
+.flor-pos{left:-18px;top:2vh;width:clamp(70px,7vw,120px);transform:rotate(-25deg);z-index:2}
+.ramo-flor{left:clamp(10px,2.2vw,40px);top:calc(2vh + clamp(48px,5vw,86px));width:clamp(60px,6vw,100px);transform:rotate(62deg);transform-origin:0 0;z-index:1}
+.posicao .wrap{grid-template-columns:1.05fr .95fr}
+.foto-azul{max-width:none;justify-self:center;align-self:end}
+.foto-azul img{max-height:calc(100svh - 72px - 3.5vh - 72px);width:auto}
+.lema{padding:14px 0}.lema .wrap{font-size:clamp(26px,2.6vw,34px)}
+@media(min-width:901px){.posicao h2{font-size:clamp(30px,min(5vw,7.2vh),80px)}.aspas{font-size:clamp(20px,min(2.5vw,3.9vh),36px);margin:1.6vh 0}.ponto{font-size:13.5px;line-height:1.45}.pontos{gap:1.4vh 28px;margin-bottom:2.4vh}}
+.onda-rosa{width:min(46vw,calc(100svh * .78))}
+.mold-grupo{position:absolute;right:0;top:calc(3.5vh + 10px);width:clamp(120px,12.5vw,220px);aspect-ratio:200/310;z-index:1;pointer-events:none}
+.mold-grupo img{position:absolute;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.mold-grupo .moldura{right:0;top:0;width:100%;transform:rotate(3deg);transform-origin:100% 0}
+.mold-grupo .fita-mold{left:22%;top:-5%;width:52%;transform:rotate(6deg)}
+.mold-grupo .marg-mold{left:8%;top:20%;width:84%}
+.mold-grupo .cor-mold{left:-28%;top:84%;width:46%}
+.buque-pos{left:-14px;bottom:calc(100% - 34px);width:clamp(120px,13vw,220px);z-index:4}
+/* espaço igual em cima e embaixo; cada seção ocupa a tela abaixo do menu */
+.tela:not(.hero){min-height:calc(100svh - 72px)}
+.sobre,.alem,.pilares-sec,.numeros,.cliques,.trabalhos,.contato{padding:3.5vh 0}
+.posicao{padding:3.5vh 0 0}
+@media(min-width:901px) and (max-height:820px){.n .r small{display:block;font-size:12px;margin-top:2px}}
+@media(max-width:900px){
+  .sobre,.alem,.pilares-sec,.numeros,.cliques,.trabalhos,.contato{padding:2.5vh 0}
+  .posicao{padding:2.5vh 0 0}
+  .n .r small{display:block;font-size:10.5px;line-height:1.3}
+  .fonte-api{margin-top:12px;gap:8px}.fonte-api p{font-size:11.5px}
+  .mold-grupo{width:78px;top:auto;bottom:calc(20svh)}.mold-grupo .cor-mold{display:none}
+  .foto-azul{margin-right:0}
+  .foto-azul img{max-height:36svh}
+  .onda-rosa{width:78vw;max-width:none}
+  .cl-barras{gap:3px;height:16vh}.cl-leg{font-size:12px}
+  .buque-pos{width:110px}
+  .lema .wrap{font-size:24px}
+  .posicao .wrap{grid-template-columns:1fr}
+  .flor-pos{width:58px;left:-14px}.ramo-flor{top:calc(2vh + 34px);left:4px;width:48px}
+}
+@media(min-width:901px) and (max-height:760px){.fonte-api{margin-top:1.2vh}.num-topo{margin-bottom:1.2vh}.n .r small{font-size:11px}.grade-num{gap:1.2vh 30px}.posicao .ponto{font-size:12.5px;line-height:1.4}.aspas{margin:1vh 0}}
+@media(max-width:900px) and (max-height:740px){.fonte-api{margin-top:8px}.fonte-api p{font-size:10.5px;line-height:1.3}.fonte-api .ao-vivo{font-size:11px;padding:4px 10px}.numeros .grade-num{gap:10px 16px}.cidades li:nth-child(n+4){display:none}.numeros h2 .script{font-size:.5em}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}.kit{clip-path:none}
@@ -594,7 +652,6 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
   <div class="enf enf-cavalo polaroid"><span class="fita"></span><img src="/img/cavalo-campo.webp" alt=""></div>
   <img class="enf" src="/img/enfeites/coracao-1.webp" alt="" style="left:6%;top:36%;width:38px;opacity:.9">
   <span class="brilho" style="left:22%;top:18%;font-size:22px">✦</span>
-  <span class="brilho" style="left:44%;top:70%;font-size:14px;animation-delay:1s">✦</span>
   <span class="brilho" style="left:8%;top:62%;font-size:18px;animation-delay:2s">✦</span>
 
   <div class="wrap">
@@ -609,7 +666,7 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
       <div class="papeis">Atleta · Criadora de conteúdo<br>Empreendedora · Engenheira de software</div>
       <div class="hero-cta">
         <a class="btn" href="/midia-kit/contato" data-sec="contato">Quero fechar uma parceria <span class="seta">→</span></a>
-        <a class="btn contorno" href="/midia-kit/numeros" data-sec="numeros">Ver os números</a>
+        <a class="btn contorno" href="/midia-kit/numeros" data-sec="numeros">Ver os números</a><span class="brilho brilho-cta" aria-hidden="true">✦</span>
       </div>
     </div>
     <div class="foto-hero">
@@ -630,7 +687,7 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
 </header>
 
 <section class="sobre grain tela" id="sobre">
-  <img class="enf" src="/img/enfeites/papel-folhas.webp" alt="" style="right:0;bottom:0;width:clamp(140px,15vw,240px)">
+  <img class="enf" src="/img/enfeites/papel-folhas.webp" alt="" style="left:0;bottom:0;width:clamp(140px,15vw,240px);z-index:0">
   <img class="enf" src="/img/enfeites/flor-haste.webp" alt="" style="left:31%;top:12%;width:clamp(34px,3vw,52px);animation:balanca 7s ease-in-out infinite;transform-origin:50% 100%">
   <img class="enf" src="/img/enfeites/estrela.webp" alt="" style="right:24%;top:14%;width:28px;animation:gira 14s linear infinite">
   <div class="wrap">
@@ -686,7 +743,7 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
   <div class="wrap">
     <h2 class="rv">O que você encontra<span class="script">no meu conteúdo</span></h2>
     <div class="pilares" id="pilares-lista"></div>
-    <div class="missao rv"><img class="enf" src="/img/enfeites/fita-poa.webp" alt="" style="left:50%;top:-44px;width:110px;transform:translateX(-50%) rotate(-3deg)">Minha missão é inspirar pessoas a encontrarem equilíbrio entre <span class="script">saúde, prazeres e qualidade de vida</span></div>
+    <div class="missao rv"><img class="enf" src="/img/enfeites/fita-poa.webp" alt="" style="left:50%;top:-30px;width:110px;transform:translateX(-50%) rotate(-3deg)">Minha missão é inspirar pessoas a encontrarem equilíbrio entre <span class="script">saúde, prazeres e qualidade de vida</span></div>
   </div>
 </section>
 
@@ -696,7 +753,6 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
   <div class="wrap">
     <div class="num-topo">
       <h2 class="rv">Métricas<span class="script">que conectam marcas e pessoas</span></h2>
-      <div class="ao-vivo rv" style="--d:.2s"><i></i><span id="atualizado-txt">Atualizado direto do Instagram</span></div>
     </div>
     <div class="painel">
       <div class="cartao-verde rv">
@@ -705,14 +761,13 @@ nav:not(.solido) .logo{margin-left:clamp(96px,10vw,170px)}
         <div class="grade-num">
           <div class="n"><div class="v" data-count="seguidores">0</div><div class="r">Seguidores<small>atualizado em tempo real</small></div></div>
           <div class="n"><div class="v" data-count="interacoes_30d">0</div><div class="r">Curtidas e comentários<small>nos posts dos últimos 30 dias</small></div></div>
-          <div class="n"><div class="v" data-fixo="visualizacoes_30d">+22M</div><div class="r">Visualizações<small>últimos 30 dias, painel profissional</small></div></div>
-          <div class="n"><div class="v" data-fixo="contas_alcancadas_30d">+12M</div><div class="r">Contas alcançadas<small>últimos 30 dias, painel profissional</small></div></div>
-          <div class="n"><div class="v" data-count="media_stories">0</div><div class="r">Média de views<small>por story</small></div></div>
+          <div class="n"><div class="v" data-fixo="visualizacoes_30d">+22M</div><div class="r">Visualizações<small>vezes que meus conteúdos foram vistos nos últimos 30 dias</small></div></div>
+          <div class="n"><div class="v" data-fixo="contas_alcancadas_30d">+12M</div><div class="r">Contas alcançadas<small>pessoas diferentes que me viram nos últimos 30 dias</small></div></div>
+          <div class="n"><div class="v" data-count="media_stories">0</div><div class="r">Média de views<small>por story publicado</small></div></div>
         </div>
       </div>
       <div class="lado">
         <div class="perfil rv rv-dir">
-          <img class="perfil-fita" src="/img/enfeites/fita-azul.webp" alt="">
           <div class="ig-topo">
             <img class="ig-foto" id="ig-foto" src="/img/perfil.webp" alt="Foto de perfil da Chiara" loading="lazy">
             <div class="ig-dados">
@@ -731,7 +786,6 @@ Viciada em endorfina 🔥
 🏷️ CHIARA
 ⚙️ @velitessport
 Software Engineer</div>
-          <a class="ig-link" id="ig-link" href="http://linkme.bio/chiarapaskulin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>linkme.bio/chiarapaskulin</span></a>
         </div>
         <div class="publico" id="publico">
           <div class="nota rv" style="--d:.1s" id="n-genero"><h3>Público</h3>
@@ -748,24 +802,30 @@ Software Engineer</div>
         </div>
       </div>
     </div>
-    <div class="citacao rv">
-      <blockquote>“Uma comunidade construída através de constância, autenticidade e conexão real.”</blockquote>
+    <div class="fonte-api rv">
+      <div class="ao-vivo"><i></i><span id="atualizado-txt">Atualizado direto do Instagram</span></div>
+      <p>Todos os números desta página são coletados direto da API oficial do Instagram (Meta) e se atualizam sozinhos, sem edição manual.</p>
     </div>
   </div>
 </section>
 
 <section class="cliques grain escuro tela" id="cliques" hidden>
   <img class="enf" src="/img/enfeites/trilha.webp" alt="" style="left:2%;top:14%;width:clamp(90px,9vw,150px);opacity:.8;filter:invert(1) brightness(1.6)">
-  <img class="enf" src="/img/enfeites/lirio.webp" alt="" style="right:-16px;bottom:-10px;width:clamp(110px,11vw,190px)">
+  <img class="enf lirio-canto" src="/img/enfeites/lirio.webp" alt="">
   <div class="wrap">
     <div class="cl-topo">
       <h2 class="rv">Link da bio</h2>
-      <p class="cl-intro rv">Meus seguidores usam meu link da bio para comprar das marcas parceiras. Estes números são contados direto no meu site, sem estimativa.</p>
+      <p class="cl-intro rv">Meus seguidores usam o link da minha bio para ver meus cupons e acessar os sites e perfis das marcas com quem eu trabalho. Cada visita e clique é contado direto no meu site, sem estimativa.</p>
     </div>
     <div class="cl-grade">
       <div class="cl-n rv"><div class="v" data-cl="home">0</div><div class="r">Visitas no link da bio<small>últimos 30 dias</small></div></div>
       <div class="cl-n rv" style="--d:.1s"><div class="v" data-cl="parceiros">0</div><div class="r">Cliques para sites parceiros<small>últimos 30 dias</small></div></div>
       <div class="cl-n rv" style="--d:.3s"><div class="v" data-cl="taxa">0</div><div class="r">Taxa de clique<small>cliques em parceiros por visita</small></div></div>
+    </div>
+    <div class="cl-graf rv">
+      <div class="cl-graf-topo"><h3 class="caps">Dia a dia · últimos 30 dias</h3><div class="cl-leg"><span><i class="lg-v"></i>Visitas</span><span><i class="lg-c"></i>Cliques em marcas</span></div></div>
+      <div class="cl-barras" id="cl-barras"></div>
+      <div class="cl-eixo"><span id="cl-ini"></span><span id="cl-desde"></span><span>hoje</span></div>
     </div>
   </div>
 </section>
@@ -781,8 +841,8 @@ Software Engineer</div>
 </section>
 
 <section class="posicao grain tela" id="posicionamento">
-  <img class="enf" src="/img/enfeites/flor-rosa-2.webp" alt="" style="left:-18px;top:70px;width:clamp(70px,7vw,120px);transform:rotate(-25deg)">
-  <img class="enf" src="/img/enfeites/raminho.webp" alt="" style="left:2%;top:calc(70px + 9vw);width:clamp(60px,6vw,100px);transform:rotate(35deg)">
+  <img class="enf flor-pos" src="/img/enfeites/flor-rosa-2.webp" alt="">
+  <img class="enf ramo-flor" src="/img/enfeites/raminho.webp" alt="">
   <div class="wrap">
     <div>
       <h2 class="rv">Posicionamento<em>em trabalhos <img class="coracao-tit" src="/img/enfeites/coracao-3.webp" alt=""></em></h2>
@@ -793,15 +853,17 @@ Software Engineer</div>
       <div class="pontos" id="pontos"></div>
     </div>
     <div class="foto-azul rv rv-dir">
-      <img class="enf moldura" src="/img/enfeites/moldura.webp" alt="">
-      <img class="enf fita-mold" src="/img/enfeites/fita-moldura.webp" alt="">
-      <img class="enf marg-mold" src="/img/enfeites/margarida-2.webp" alt="">
-      <img class="enf cor-mold" src="/img/enfeites/coracao-rosa.webp" alt="">
-      <img src="/img/azul.webp" alt="Chiara de top e shorts azuis" loading="lazy" width="900" height="1350">
+      <img src="/img/azul-recorte.webp" alt="Chiara de top e shorts azuis" loading="lazy" width="482" height="1027">
     </div>
   </div>
   <img class="enf onda-rosa" src="/img/enfeites/foto-azul-canva.webp" alt="">
-  <div class="lema"><img class="enf" src="/img/enfeites/buque-margaridas.webp" alt="" style="left:-14px;bottom:4px;width:clamp(90px,9vw,150px)"><div class="wrap"><span class="rv">Confiança gera conexão.</span><span class="rv" style="--d:.2s">Conexão gera resultado.</span></div></div>
+  <div class="mold-grupo" aria-hidden="true">
+    <img class="moldura" src="/img/enfeites/moldura.webp" alt="">
+    <img class="fita-mold" src="/img/enfeites/fita-moldura.webp" alt="">
+    <img class="marg-mold" src="/img/enfeites/margarida-2.webp" alt="">
+    <img class="cor-mold" src="/img/enfeites/coracao-rosa.webp" alt="">
+  </div>
+  <div class="lema"><img class="enf buque-pos" src="/img/enfeites/buque-margaridas.webp" alt=""><div class="wrap"><span class="rv">Confiança gera conexão.</span><span class="rv" style="--d:.2s">Conexão gera resultado.</span></div></div>
 </section>
 
 <section class="contato grain escuro tela" id="contato">
@@ -935,7 +997,6 @@ function aplica(s){
   if(pf){
     if(pf.name) $('#ig-nome').textContent=pf.name;
     if(pf.biography) $('#ig-bio').textContent=pf.biography;
-    if(pf.website&&/^https?:\/\//.test(pf.website)){$('#ig-link').href=pf.website;$('#ig-link span').textContent=pf.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
     if(pf.follows_count) $('#ig-seguindo').textContent=fmt(pf.follows_count);
     if(pf.foto&&/^https:\/\//.test(pf.foto)){const im=new Image();im.onload=()=>{$('#ig-foto').src=pf.foto};im.src=pf.foto}
   }
@@ -972,6 +1033,13 @@ pega('/api/cliques').then(c=>{
   const sec=$('#cliques'); sec.hidden=false;
   const d=c.d30, taxa=d.home?Math.round(d.parceiros/d.home*100):0;
   const v={home:d.home,parceiros:d.parceiros,taxa};
+  const serie={};(c.serie||[]).forEach(x=>serie[x.dia]=x);
+  const dias=[...Array(30)].map((_,i)=>new Date(Date.now()-(29-i)*864e5).toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}));
+  const mx=Math.max(1,...dias.map(k=>(serie[k]||{}).home||0),...dias.map(k=>(serie[k]||{}).parceiros||0));
+  const br=k=>{const [a,m,dd]=k.split('-');return dd+'/'+m};
+  $('#cl-barras').innerHTML=dias.map(k=>{const x=serie[k]||{home:0,parceiros:0};return `<div class="cl-dia" title="${br(k)}: ${x.home} visitas, ${x.parceiros} cliques"><i class="bv" style="--h:${x.home/mx*100}%"></i><i class="bc" style="--h:${x.parceiros/mx*100}%"></i></div>`}).join('');
+  $('#cl-ini').textContent=br(dias[0]);
+  if(c.desde){$('#cl-desde').textContent='contando desde '+br(c.desde)}
   $$('[data-cl]').forEach(el=>{const k=el.dataset.cl;el.dataset.alvo=v[k];el.dataset.suf=k==='taxa'?'%':'';el.textContent=fmt(v[k])+el.dataset.suf});
   const ioCl=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('[data-cl]').forEach(el=>contaSuf(el,+el.dataset.alvo,el.dataset.suf));ioCl.disconnect()}}),{threshold:.3});
   ioCl.observe(sec);
@@ -981,7 +1049,7 @@ function contaSuf(el,alvo,suf){if(reduz){el.textContent=fmt(alvo)+suf;return}con
 /* rotas: /midia-kit/sobre, /midia-kit/numeros ... */
 const secs=['sobre','conteudo','pilares','numeros','cliques','trabalhos','posicionamento','contato'];
 const base='/midia-kit';
-function vai(sec,suave){const el=sec==='topo'?document.body:document.getElementById(sec);if(!el)return;const y=sec==='topo'?0:el.getBoundingClientRect().top+scrollY-64;scrollTo({top:y,behavior:suave&&!reduz?'smooth':'auto'})}
+function vai(sec,suave){const el=sec==='topo'?document.body:document.getElementById(sec);if(!el)return;const y=sec==='topo'?0:el.getBoundingClientRect().top+scrollY-72;scrollTo({top:y,behavior:suave&&!reduz?'smooth':'auto'})}
 $$('[data-sec]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=a.dataset.sec;history.pushState({s},'',s==='topo'?base:base+'/'+s);vai(s,true)}));
 addEventListener('popstate',()=>{const s=location.pathname.split('/').filter(Boolean)[1];vai(s||'topo',true)});
 const inicial=location.pathname.split('/').filter(Boolean)[1];

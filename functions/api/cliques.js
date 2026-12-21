@@ -10,6 +10,9 @@ export async function onRequestGet({ env }) {
     "SELECT chave, SUM(n) AS n, SUM(CASE WHEN dia >= ?1 THEN n ELSE 0 END) AS n30 FROM cliques GROUP BY chave"
   ).bind(d30).all();
   const { results: [ini] } = await env.DB.prepare("SELECT MIN(dia) AS desde FROM cliques").all();
+  const { results: serie } = await env.DB.prepare(
+    "SELECT dia, SUM(CASE WHEN chave = 'home' THEN n ELSE 0 END) AS home, SUM(CASE WHEN chave LIKE 'p:%' THEN n ELSE 0 END) AS parceiros FROM cliques WHERE dia >= ?1 GROUP BY dia ORDER BY dia"
+  ).bind(d30).all();
   const soma = (pref, campo) => tudo.filter(r => r.chave.startsWith(pref)).reduce((s, r) => s + r[campo], 0);
   const um = (k, campo) => (tudo.find(r => r.chave === k) || {})[campo] || 0;
   const res = {
@@ -17,6 +20,7 @@ export async function onRequestGet({ env }) {
     desde: ini?.desde || null,
     total: { home: um("home", "n"), parceiros: soma("p:", "n"), cupons: soma("c:", "n"), kit: um("kit", "n") },
     d30: { home: um("home", "n30"), parceiros: soma("p:", "n30"), cupons: soma("c:", "n30"), kit: um("kit", "n30") },
+    serie,
     parceiros: tudo.filter(r => r.chave.startsWith("p:") || r.chave.startsWith("c:"))
       .reduce((m, r) => { const s = r.chave.slice(2); m[s] = m[s] || { cliques: 0, cupons: 0 }; m[s][r.chave[0] === "p" ? "cliques" : "cupons"] += r.n; return m; }, {}),
   };
