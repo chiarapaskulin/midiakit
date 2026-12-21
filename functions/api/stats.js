@@ -92,7 +92,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
     if (gen || idade || cid) {
       stats.publico = {};
       if (gen) stats.publico.genero = pct(gen.filter(g => g[0] !== "U"));
-      if (idade) stats.publico.idade = pct(idade).slice(0, 2);
+      if (idade) {
+        const p = pct(idade), chaves = new Set([...p.slice(0, 2).map(x => x[0]), "18-24"]);
+        stats.publico.idade = p.filter(x => chaves.has(x[0])).sort((a, b) => a[0].localeCompare(b[0]));
+      }
       if (cid) stats.publico.cidades = pct(cid).slice(0, 5).map(c => c[0].split(",")[0]);
     }
     const r = resposta(stats);
