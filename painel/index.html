@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de cliques · Chiara Paskulin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Cormorant+Garamond:wght@600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1C2A22;--creme:#F3EBDF;--papel:#EADFCD;--rosa:#E7A3BC;--rosa-forte:#C9688C;--azul:#C7D5E2;--vinho:#3A1823;--tinta:#1E2620;--suave:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--creme);color:var(--tinta);font:300 16px/1.55 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 60px}
+h1{font:500 clamp(34px,5vw,56px)/1 "Playfair Display",serif;margin:0;color:var(--vinho)}
+h1 .s{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--rosa-forte);font-size:.62em;margin-left:.2em}
+.sub{color:var(--suave);font-size:14px;margin:10px 0 0}
+.caps{font:600 13px "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--verde);color:var(--creme);border-radius:14px;padding:18px 18px 16px}
+.kpi .caps{color:#EDE2D2}
+.kpi .v{font:500 clamp(32px,4vw,46px)/1.1 "Playfair Display",serif;color:var(--rosa);margin-top:8px;font-variant-numeric:lining-nums tabular-nums}
+.kpi .d{font-size:13px;color:#d9cfbf;margin-top:4px}
+.up{color:#9fd8b4}.down{color:#f0b3c3}
+.card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:18px;box-shadow:0 14px 40px -30px rgba(0,0,0,.4)}
+.card-topo{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}
+.card h2{font:500 22px "Playfair Display",serif;margin:0;color:var(--verde)}
+.abas{display:flex;gap:6px;background:var(--creme);padding:4px;border-radius:999px}
+.abas button{border:0;background:transparent;font:500 13px "Jost",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--verde)}
+.abas button[aria-pressed="true"]{background:var(--verde);color:var(--creme)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:600 12px "Jost",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);text-align:right;padding:8px 8px;border-bottom:1px solid #eee;white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:10px 8px;border-bottom:1px solid #f1ece4;text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+td:first-child{text-align:left}
+.marca{display:flex;align-items:center;gap:10px;font-weight:400}
+.marca img{width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 1px #eadfcd;flex:none}
+.barra{display:block;height:6px;border-radius:6px;background:var(--rosa);margin-top:5px;min-width:2px}
+.num{font-weight:500}
+.var{font-size:12.5px;margin-left:6px}
+.vazio{color:var(--suave);font-size:14px;padding:18px 0;text-align:center}
+.grafico{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;height:160px;align-items:end;border-bottom:1px solid #e6ddd0}
+.dia{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.dia i{display:block;width:44%;border-radius:3px 3px 0 0;min-height:2px}
+.dia .v{background:#C9D6E0}.dia .c{background:var(--rosa-forte)}
+.eixo{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--suave)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px}
+.rodape{font-size:12.5px;color:var(--suave);margin-top:18px}
+.so-m{display:none}
+@media(max-width:760px){.so-m{display:inline}th{letter-spacing:.04em}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.esconde-m{display:none}.grafico{gap:2px;height:120px}td,th{padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Painel<span class="s">de cliques</span></h1>
+  <p class="sub" id="sub">Carregando os números…</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="caps">Visitas na home</div><div class="v" id="k-visitas">–</div><div class="d" id="d-visitas"></div></div>
+    <div class="kpi"><div class="caps">Cliques em marcas</div><div class="v" id="k-cliques">–</div><div class="d" id="d-cliques"></div></div>
+    <div class="kpi"><div class="caps">Cupons copiados</div><div class="v" id="k-cupons">–</div><div class="d" id="d-cupons"></div></div>
+    <div class="kpi"><div class="caps">Taxa de clique</div><div class="v" id="k-taxa">–</div><div class="d">cliques em marcas por visita</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-topo">
+      <h2>Cliques por marca</h2>
+      <div class="abas" role="group" aria-label="Período">
+        <button type="button" data-p="s7" aria-pressed="true">7 dias</button>
+        <button type="button" data-p="s30" aria-pressed="false">30 dias</button>
+        <button type="button" data-p="total" aria-pressed="false">Desde o início</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Marca</th><th><span class="esconde-m">Cliques no card</span><span class="so-m">Cliques</span></th><th><span class="esconde-m">Cupom copiado</span><span class="so-m">Cupons</span></th><th class="esconde-m">Total</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-topo">
+      <h2>Dia a dia · últimos 30 dias</h2>
+      <div class="leg"><span><i style="background:#C9D6E0"></i>Visitas</span><span><i style="background:var(--rosa-forte)"></i>Cliques em marcas</span></div>
+    </div>
+    <div class="grafico" id="grafico"></div>
+    <div class="eixo"><span id="e-ini"></span><span>hoje</span></div>
+  </div>
+
+  <p class="rodape">Contagem feita direto no site, sem guardar nada de quem clicou. A semana são os últimos 7 dias, comparados com os 7 dias anteriores.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const br=k=>{const [a,m,d]=k.split('-');return d+'/'+m};
+const marcas={
+ kaisan:['Kaisan','kaisan'],growth:['Growth Suplementos','growth'],plantpower:['Plant Power · Ultracoffee · Jungle','plantpower'],
+ underarmour:['Under Armour','underarmour'],'velites-eua':['Velites EUA','velites'],'velites-europa':['Velites Europa','velites'],
+ liquidz:['Liquidz','liquidz'],foco:['Foco Radical','foco'],shopee:['Shopee','shopee'],maispura:['Mais Pura','maispura'],
+ abraao:['Abraão Massoterapeuta','abraao'],carol:['Nutricionista Carol Figueira','carol'],brufort:['Brufort','brufort'],
+ mirror:['Mirror Equestrian','mirror'],artstefi:['Arts Tefi','artstefi']
+};
+const variacao=(a,b)=>{if(!b&&!a)return '';if(!b)return '<span class="up">novo nesta semana</span>';const p=Math.round((a-b)/b*100);return p===0?'igual à semana anterior':`<span class="${p>0?'up':'down'}">${p>0?'+':''}${p}%</span> vs. semana anterior`};
+let dados=null,per='s7';
+function tabela(){
+  const m=dados.marcas;
+  const ids=[...new Set([...Object.keys(marcas),...Object.keys(m)])];
+  const linhas=ids.map(id=>{const x=m[id]||{cliques:{},cupons:{}};const c=x.cliques[per]||0,u=x.cupons[per]||0;return {id,c,u,t:c+u,a:(x.cliques.a7||0)+(x.cupons.a7||0)}}).sort((a,b)=>b.t-a.t||b.c-a.c);
+  const mx=Math.max(1,...linhas.map(l=>l.t));
+  $('#linhas').innerHTML=linhas.map(l=>{const [nome,logo]=marcas[l.id]||[l.id,''];
+    const v=per==='s7'&&l.t!==l.a?`<span class="var ${l.t>l.a?'up':'down'}">${l.t>l.a?'▲':'▼'}</span>`:'';
+    return `<tr><td><div class="marca">${logo?`<img src="/img/logos/${esc(logo)}.webp" alt="" loading="lazy">`:''}<div>${esc(nome)}<span class="barra" style="width:${l.t/mx*100}%"></span></div></div></td><td class="num">${fmt(l.c)}</td><td class="num">${fmt(l.u)}</td><td class="num esconde-m">${fmt(l.t)}${v}</td></tr>`}).join('');
+}
+document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.p;document.querySelectorAll('.abas button').forEach(x=>x.setAttribute('aria-pressed',x===b));tabela()}));
+fetch('/api/painel',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  if(!d.ativo){$('#sub').textContent='A contagem de cliques ainda não está ligada.';return}
+  dados=d;const g=d.geral;
+  $('#sub').textContent=`Últimos 7 dias · contando desde ${d.desde?br(d.desde):'hoje'} · atualizado agora`;
+  for(const k of ['visitas','cliques','cupons']){$('#k-'+k).textContent=fmt(g[k].s7);$('#d-'+k).innerHTML=variacao(g[k].s7,g[k].a7)||'sem dados da semana anterior'}
+  $('#k-taxa').textContent=g.visitas.s7?Math.round(g.cliques.s7/g.visitas.s7*100)+'%':'–';
+  tabela();
+  const s={};(d.serie||[]).forEach(x=>s[x.dia]=x);
+  const dias=[...Array(30)].map((_,i)=>new Date(Date.now()-(29-i)*864e5).toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}));
+  const mx=Math.max(1,...dias.map(k=>Math.max((s[k]||{}).visitas||0,(s[k]||{}).cliques||0)));
+  $('#grafico').innerHTML=dias.map(k=>{const x=s[k]||{visitas:0,cliques:0};return `<div class="dia" title="${br(k)}: ${x.visitas} visitas, ${x.cliques} cliques"><i class="v" style="height:${x.visitas/mx*100}%"></i><i class="c" style="height:${x.cliques/mx*100}%"></i></div>`}).join('');
+  $('#e-ini').textContent=br(dias[0]);
+}).catch(()=>{$('#sub').textContent='Não consegui carregar os números agora. Tenta recarregar.'});
+}
+</script>
+</body>
+</html>
