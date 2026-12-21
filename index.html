@@ -84,9 +84,9 @@ h2 .script{font-family:var(--script);color:var(--rosa);font-size:1.15em;margin-l
 .nome:focus-visible{outline:none}.nome:focus-visible::after{outline:3px solid var(--rosa-forte);outline-offset:2px}
 .sub{font-size:13.5px;color:#4b554e;margin-top:2px}
 .acoes{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-.cupom{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 14px;border:1.5px dashed var(--verde);border-radius:10px;background:rgba(255,255,255,.55);font:600 14px var(--sans);letter-spacing:.12em;cursor:pointer;color:var(--verde);transition:background .25s}
+.cupom{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 5px 0 11px;border:1.5px dashed var(--verde);border-radius:8px;background:rgba(255,255,255,.55);font:600 11.5px var(--sans);letter-spacing:.12em;cursor:pointer;color:var(--verde);transition:background .25s}
 .cupom .c{white-space:nowrap}
-.cupom .copiar{background:var(--verde);color:var(--creme);border-radius:7px;padding:6px 10px;font-size:12px;letter-spacing:.04em;font-weight:500;transition:background .25s}
+.cupom .copiar{background:var(--verde);color:var(--creme);border-radius:6px;padding:5px 8px;font-size:10px;letter-spacing:.04em;font-weight:500;transition:background .25s}
 .cupom:hover .copiar,.cupom:focus-visible .copiar{background:var(--rosa-forte)}
 .cupom:focus-visible{outline:3px solid var(--rosa-forte);outline-offset:2px}
 .cupom.ok{background:#fff}.cupom.ok .copiar{background:#2E8B57}
@@ -128,8 +128,8 @@ footer .script{font-family:var(--script);font-size:24px;color:var(--rosa)}
   <section aria-labelledby="t-cupons">
     <div class="topo-lista">
       <div>
-        <h2 id="t-cupons">Meus parceiros <span class="script">&amp; cupons</span></h2>
-        <p class="dica">Toca no cupom pra copiar, no card pra ir pro site.</p>
+        <h2 id="t-cupons">Marcas <span class="script">&amp; cupons</span></h2>
+        <p class="dica">Toca no cupom pra copiar e no card pra ir pro site.</p>
       </div>
       <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar marca" aria-label="Buscar marca"></label>
     </div>
@@ -148,18 +148,18 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const parceiros=[
  ['Kaisan','CHIARA','https://www.kaisan.com.br/','Moda Fitness','kaisan','kaisan'],
  ['Growth Suplementos','CHIARA','https://www.gsuplementos.com.br/','','growth','growth'],
+ ['Plant Power · Ultracoffee · Jungle','CHIARA','https://positiveco.com.br/pages/plant-power','Suplementos veganos','plantpower','plantpower'],
+ ['Under Armour','CHIARA','https://www.underarmour.com.br/','Roupas e tênis','underarmour','underarmour'],
  ['Velites EUA','','https://usa.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit','velites-eua','velites'],
  ['Velites Europa','','https://eu.velitessport.com/?utm_source=talents&utm_term=chiarapaskulin','Equipamentos de CrossFit','velites-europa','velites'],
- ['Under Armour','CHIARA','https://www.underarmour.com.br/','Roupas e tênis','underarmour','underarmour'],
- ['Plant Power · Ultracoffee · Jungle','CHIARA','https://www.positivemarket.com.br/suplementos-veganos','Suplementos veganos','plantpower','plantpower'],
- ['Shopee','','https://collshp.com/chiarapaskulin','Meus achadinhos','shopee','shopee'],
  ['Liquidz','CHIARA','https://go.liquidz.com.br/chiara','Repositor de Eletrólitos','liquidz','liquidz'],
+ ['Foco Radical','CHIARA','https://www.focoradical.com.br/','Fotos do teu treino aqui','foco','foco'],
+ ['Shopee','','https://collshp.com/chiarapaskulin','Meus achadinhos','shopee','shopee'],
  ['Mais Pura','CHIARA','https://www.maispura.ind.br/','','maispura','maispura'],
  ['Abraão Massoterapeuta','CHIARA','https://www.instagram.com/abraao_massoterapeuta/','Liberação miofascial, massagem relaxante e drenagem','abraao','abraao'],
  ['Nutricionista Carol Figueira','','https://www.instagram.com/nutricarolfigueira','','carol','carol'],
  ['Brufort','CHIARA','https://www.brufort.com/','Suplementos e cosméticos para animais de grande porte','brufort','brufort'],
  ['Mirror Equestrian','CHIARA','https://mirrorequestrian.com.br/','Moda Equestre','mirror','mirror'],
- ['Foco Radical','CHIARA','https://www.focoradical.com.br/','Fotos do teu treino aqui','foco','foco'],
  ['Arts Tefi','CHIARA','https://www.instagram.com/arts.tefi/','Acessórios Equestres','artstefi','artstefi']
 ];
 const ini=n=>n.split(/[\s·]+/).filter(w=>/^[A-ZÀ-Ú]/.test(w)).slice(0,2).map(w=>w[0]).join('')||n[0];
