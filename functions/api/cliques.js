@@ -21,8 +21,6 @@ export async function onRequestGet({ env }) {
     total: { home: um("home", "n"), parceiros: soma("p:", "n"), cupons: soma("c:", "n"), kit: um("kit", "n") },
     d30: { home: um("home", "n30"), parceiros: soma("p:", "n30"), cupons: soma("c:", "n30"), kit: um("kit", "n30") },
     serie,
-    parceiros: tudo.filter(r => r.chave.startsWith("p:") || r.chave.startsWith("c:"))
-      .reduce((m, r) => { const s = r.chave.slice(2); m[s] = m[s] || { cliques: 0, cupons: 0 }; m[s][r.chave[0] === "p" ? "cliques" : "cupons"] += r.n; return m; }, {}),
   };
   return json(res);
 }

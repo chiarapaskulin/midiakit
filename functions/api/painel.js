@@ -1,5 +1,7 @@
+import { autorizado, pedeSenha } from "../_senha.js";
 // GET /api/painel  ->  cliques por marca (7 dias, 7 dias anteriores, 30 dias, total) e série diária de 30 dias
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
+  if (!autorizado(request, env)) return pedeSenha(env);
   const json = (o) => new Response(JSON.stringify(o), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
   });
